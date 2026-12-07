@@ -256,7 +256,7 @@ select.btn{padding:0 8px}
     <p>Links steht der Ahnenbaum, die älteste Generation oben, ich ganz unten. Rechts zeigt die Karte, wo jede Generation lebte. Die drei kleinen Karten sind Lupen für das Naab-Tal, das Stiftland und den Raum Dresden. Der Stammbaum zeigt <b id="cntP"></b> direkte Vorfahren in <span id="cntG"></span> Generationen.</p>
     <p>Die Animation geht Generation für Generation vor, immer in derselben Reihenfolge: Naab-Tal, Sachsen, Stiftland, Böhmen. Ein Pfeil mit Jahreszahl heißt: Das Kind kam an einem anderen Ort zur Welt als seine Eltern lebten.</p>
     <button class="btn primary" id="go" type="button">▶ Animation starten</button>
-    <small>Grundlage: Kirchenbücher, Urkunden und der Ancestry-Stammbaum (Stand 6.12.2026). Namentlich genannt sind nur verstorbene Vorfahren. Blassere Pfeile und gestrichelte Punkte sind unsicher oder nur aus der Familienüberlieferung bekannt. Ortspunkte liegen auf Gemeindeebene.</small>
+    <small>Grundlage: Kirchenbücher, Urkunden und der Ancestry-Stammbaum (Stand 7.12.2026). Namentlich genannt sind nur verstorbene Vorfahren. Blassere Pfeile und gestrichelte Punkte sind unsicher oder nur aus der Familienüberlieferung bekannt. Ortspunkte liegen auf Gemeindeebene.</small>
   </div>
 </div>
 
@@ -357,18 +357,25 @@ per("jip","Jiří Přerost",6,"ustalec","*1774 Ústaleč","Häusler, später Bau
 per("evj","Eva Jirovec",6,"ustalec","*1773 Ústaleč");
 per("osr","Ondřej Šrámek",6,"ustalec","Ústaleč · Familienname wahrscheinlich","Bauer",{u:1});
 per("mpa","Markéta Pawlik",6,"ustalec","aus Novákovice (wahrscheinlich)","",{u:1});
-per("anp","Antonín Přerost",7,"ustalec","Ústaleč · ∞ 1773","Bauer");
+per("anp","Antonín Přerost",7,"ustalec","*1748 Ústaleč · ∞ 1773","Bauer");
 per("dor","Dorothea, verh. Přerost",7,"ustalec","† 1811 Ústaleč");
 per("anj","Antonín Jirovec",7,"ustalec","Ústaleč","Bauer");
 per("kat","Kateřina, verh. Jirovec",7,"ustalec","Ústaleč");
 per("jap","Jakub Přerost",8,"ustalec","Ústaleč","Bauer");
+per("anx","Anna, verh. Přerost",8,"ustalec","Ústaleč");
 per("wp","Wáclav Přerost",4,"ustalec","*1840 Ústaleč · † vor 1895","Taglöhner");
 per("mw","Martin Wazlawik",5,"hora","*1793 Hora · ∞ 1829 Hora · Hora Nr. 17","Häusler");
 per("awi","Anna Jiřík",5,"hora","*1802 Hora Nr. 15 · ∞ 1829 Hora");
 per("wwa","Wáclav Wazlawik",6,"hora","Hora Nr. 17 · † vor Mai 1829","Häusler");
 per("kwa","Kateřina, verh. Wazlawik",6,"hora","aus Čábuze · Geburtsname unsicher");
-per("kji","Karel Jiřík",6,"hora","Hora Nr. 15, später Nr. 9 · † vor Oktober 1829","Bauer");
-per("mji","Maria, verh. Jiřík",6,"hora","Geburtsname unsicher");
+per("kji","Pavel Jiřík",6,"hora","*1761 Hora · ∞ 1785 Hora · † vor Oktober 1829","Bauer");
+per("mji","Maria Anna Lešák",6,"hora","*1761 Hora · aus Hora Nr. 15");
+per("mjk","Matouš Jiřík",7,"hora","Hora · ∞ 1755 Hora");
+per("ajk","Anna Vondrášek",7,"hora","aus Hora · ∞ 1755 Hora");
+per("jjk","Jiří Jiřík",8,"hora","Hora");
+per("mvo","Matouš Vondrášek",8,"hora","Hora · † vor November 1755");
+per("mle","Martin Lešák",7,"hora","Hora Nr. 15","Bauer");
+per("ale","Alžběta, verh. Lešák",7,"hora","Hora Nr. 15");
 per("rw","Rosalia Wazlawik",4,"hora","*1841 Benešova Hora · † 1906 Seekirchen am Wallersee");
 per("wen","Wenzel Přerost",3,"stjohann","*1880 St. Johann in Tirol · † 1937 Oberndorf b. Salzburg","Taglöhner, Pflasterer");
 per("jm","Josef Mareš",6,"cihost","","Gemeindehirt");
@@ -515,14 +522,18 @@ sc("S",["mro","jro"],"mgr","1860","Michael Rosner, Bauer in Kleinsterz bei Mitte
 sc("S",["mgr"],"mar","1879","Magdalena wird unehelich in Kleinsterz geboren.");
 sc("S",["jfs","mar"],"kas","1914","Der Steinbrucharbeiter Johann Friedrich Schenkl und Magdalena Rosner haben 8 Kinder. Sohn Karl Alfons wird 1914 in Pechbrunn geboren.");
 /* Vaterseite · Böhmen & Salzburg */
-sc("B",["jap"],"anp","","Antonín Přerost ist der Sohn des Bauern Jakub Přerost in Ústaleč. So steht es in seinem Traueintrag von 1773.");
+sc("B",["jap","anx"],"anp","1748","Antonín Přerost wird am 2.7.1748 in Ústaleč geboren und am Tag darauf in Zavlekov getauft. Seine Eltern sind der Bauer Jakub Přerost und dessen Frau Anna, deren Geburtsname nicht bekannt ist.");
 sc("B",["anp","dor"],"jip","1774","Antonín Přerost, Bauer in Ústaleč, heiratet im November 1773 in Zavlekov die Witwe Dorothea. Sohn Jiří wird am 24.4.1774 getauft.");
 sc("B",["anj","kat"],"evj","1773","Eva wird am 17.10.1773 in Ústaleč getauft, Tochter des Bauern Antonín Jirovec und seiner Frau Kateřina. Der Familienname wird später Girý geschrieben.");
 sc("B",["jip","evj"],"mp","1799","Jiří Přerost und Eva Jirovec heiraten am 16.10.1796 in Zavlekov. Sohn Matěj wird am 1.1.1799 in Ústaleč geboren.");
 sc("B",["osr","mpa"],"ma","1802","Marie ist die Tochter des Bauern Ondřej und der Markéta Pawlik, die wahrscheinlich aus Novákovice stammt. Der Familienname Šrámek ist wahrscheinlich, aber nicht gesichert. Maries Taufe um 1802 ist nicht gefunden.",{u:1});
 sc("B",["mp","ma"],"wp","1840","Matěj Přerost und Marie heiraten im Februar 1827 in Zavlekov und leben in Ústaleč im Böhmerwald-Vorland. Sohn Wáclav wird am 18.10.1840 geboren.");
 sc("B",["wwa","kwa"],"mw","1793","Martin Wazlawik wird am 7.4.1793 in Hora getauft. Sein Vater Wáclav ist Häusler in Hora Nr. 17, die Mutter Kateřina stammt aus dem Nachbardorf Čábuze; ihr Geburtsname ist nicht sicher zu lesen. Der Vater stirbt vor Mai 1829.");
-sc("B",["kji","mji"],"awi","1802","Anna wird am 6.4.1802 in Hora Nr. 15 getauft, als Tochter des Bauern Karel Jiřík und seiner Frau Maria, deren Geburtsname nicht sicher zu lesen ist. Später sitzt die Familie auf Nr. 9; der Vater stirbt vor Oktober 1829. Spätere Einträge nennen Anna auch Wilček; woher dieser Name kommt, ist offen.");
+sc("B",["mle","ale"],"mji","1761","Maria Anna wird am 1.2.1761 in Hora getauft. Sie ist die Tochter des Bauern Martin Lešák in Hora Nr. 15 und seiner Frau Alžběta. So steht es im Taufeintrag ihrer Tochter Anna von 1802.");
+sc("B",["jjk"],"mjk","vor 1755","Matouš Jiřík ist der Sohn des Jiří Jiřík in Hora. So steht es in seinem Traueintrag von 1755.");
+sc("B",["mvo"],"ajk","vor 1755","Anna ist die Tochter des Matouš Vondrášek in Hora. Bei ihrer Trauung im November 1755 ist der Vater schon verstorben.");
+sc("B",["mjk","ajk"],"kji","1761","Matouš Jiřík und Anna Vondrášek, beide aus Hora, heiraten am 23.11.1755. Sohn Pavel wird am 19.1.1761 in Hora getauft.");
+sc("B",["kji","mji"],"awi","1802","Der Bauer Pavel Jiřík und Maria Anna Lešák heiraten am 22.11.1785 in Hora. Tochter Anna wird am 6.4.1802 in Hora Nr. 15 getauft, im Haus der Großeltern. Später sitzt die Familie auf Nr. 9; der Vater stirbt vor Oktober 1829. Spätere Einträge nennen Anna auch Wilček; woher dieser Name kommt, ist offen.");
 sc("B",["mw","awi"],"rw","1841","Der Häusler Martin Wazlawik und Anna Jiřík heiraten am 6.10.1829 in Hora, heute Benešova Hora in der Pfarrei Vacov im Böhmerwald; für Martin ist es die zweite Ehe. Sie leben in Nr. 17. Tochter Rosalia wird dort am 6.6.1841 geboren und am Tag darauf getauft.");
 sc("B",["wp","rw"],"wen","1880","Wáclav Přerost und Rosalia Wazlawik heiraten am 3.1.1870 im württembergischen Dätzingen und ziehen später nach Tirol. Sohn Wenzel wird 1880 in St. Johann in Tirol geboren.",{via:["daetzingen"]});
 sc("B",["jm","ml"],"mmr","vor 1860","Josef Mareš, Gemeindehirt, und Maria Lebeda aus Číhošť in Böhmen sind die Eltern der Maria Mareš.");
