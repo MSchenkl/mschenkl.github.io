@@ -36,7 +36,31 @@ h1 span{background:linear-gradient(100deg,var(--blue),var(--teal));-webkit-backg
 /* Flächen */
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;position:relative;min-height:0;min-width:0}
 #left{grid-area:left;display:flex;flex-direction:column}
-#treeBox{flex:none;border-bottom:1px solid var(--line)}
+#treeBox{flex:none;border-bottom:1px solid var(--line);position:relative}
+#treeBig{position:absolute;right:8px;top:6px;height:26px;padding:0 9px;border:1px solid var(--line);border-radius:9px;background:#13213be6;font-size:12px;font-weight:600;color:var(--muted);z-index:2}
+#treeBig:hover{border-color:var(--blue);color:var(--text)}
+#bigBox{position:fixed;inset:0;z-index:12;background:#0b1220;display:flex;flex-direction:column}
+#bigBox[hidden]{display:none}
+#bigHead{flex:none;display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;padding:10px 14px;border-bottom:1px solid var(--line)}
+#bigHead h2{font-size:18px;font-weight:800;margin-right:4px}
+#bigLegend{display:flex;gap:4px 12px;flex-wrap:wrap;font-size:12px;color:var(--muted);flex:1}
+#bigLegend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+#bigHead .btn{height:34px;min-width:34px;padding:0 11px}
+#bigWrap{flex:1;position:relative;overflow:hidden;min-height:0}
+#bigTree{display:block;width:100%;height:100%;cursor:grab;touch-action:none}
+#bigTree:active{cursor:grabbing}
+#bigTree .bn{font-size:12px;font-weight:600;fill:var(--text);cursor:pointer}
+#bigTree .bn.u{fill:var(--muted);font-weight:500}
+#bigTree .by{font-size:9.5px;fill:#7f93b3;pointer-events:none}
+#bigTree .bh{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;fill:var(--muted)}
+#bigTree circle.nd{cursor:pointer}
+#bigCard{position:absolute;left:12px;bottom:12px;width:min(420px,calc(100% - 24px));background:#13213bf8;border:1px solid var(--line);border-left:4px solid var(--c,#4da3ff);border-radius:12px;padding:12px 14px;box-shadow:0 8px 28px #000a;max-height:55%;overflow:auto}
+#bigCard .x{position:absolute;right:6px;top:4px;width:30px;height:30px;font-size:18px;color:var(--muted)}
+#bigCard small{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--c);font-weight:700}
+#bigCard strong{display:block;font-size:17px;font-weight:750;line-height:1.25;margin:2px 26px 2px 0}
+#bigCard .m{font-size:12.5px;color:var(--muted);line-height:1.45}
+#bigCard p{font-size:13px;line-height:1.5;color:#cfdbee;margin-top:6px}
+@media(max-width:900px){#bigLegend{display:none}#bigHead{flex-wrap:nowrap;gap:6px;padding:8px 10px}#bigHead h2{flex:1;font-size:16px}#bigHead .btn{padding:0 9px}#treeBig{height:22px;font-size:11px;padding:0 7px;top:3px;right:5px}}
 #tree .rowlbl{font-size:10.5px;font-weight:500;fill:#7f93b4}
 #tree .rowlbl.on{fill:#fff;font-weight:700}
 #tree .band{fill:#1a2c50}
@@ -186,7 +210,7 @@ select.btn{padding:0 8px}
   </header>
 
   <section id="left" class="panel" aria-label="Ahnenbaum">
-    <div id="treeBox"><svg id="tree" role="img" aria-label="Ahnenbaum, älteste Generation oben"></svg></div>
+    <div id="treeBox"><button id="treeBig" type="button" aria-label="Stammbaum groß mit Namen anzeigen">⤢ Groß</button><svg id="tree" role="img" aria-label="Ahnenbaum, älteste Generation oben"></svg></div>
     <div id="list"></div>
     <div id="card" hidden></div>
   </section>
@@ -242,6 +266,17 @@ select.btn{padding:0 8px}
   </div>
 </div>
 
+<div id="bigBox" hidden role="dialog" aria-modal="true" aria-labelledby="bigTitle">
+  <div id="bigHead">
+    <h2 id="bigTitle">Stammbaum</h2>
+    <div id="bigLegend"></div>
+    <button class="btn" id="bigOut" type="button" aria-label="Verkleinern">−</button>
+    <button class="btn" id="bigIn" type="button" aria-label="Vergrößern">+</button>
+    <button class="btn" id="bigFit" type="button">Ganz</button>
+    <button class="btn" id="bigClose" type="button">× Schließen</button>
+  </div>
+  <div id="bigWrap"><svg id="bigTree" role="img" aria-label="Stammbaum quer: Ich links, älteste Vorfahren rechts"></svg><div id="bigCard" hidden></div></div>
+</div>
 <div id="statBox" hidden role="dialog" aria-modal="true" aria-labelledby="statTitle">
   <div class="box">
     <button class="x" id="statClose" type="button" aria-label="Schließen">×</button>
@@ -336,7 +371,7 @@ per("jos","Joseph Schenkl",10,"ebnath","*1686 Ebnath (wahrscheinlich) · † 173
 per("bge","Barbara Gebhard",10,"ebnath","aus Ebnath");
 per("jsm","Johann Schenkl",11,"ebnath","1717 in Ebnath belegt · † 1732 Ebnath, 84 Jahre alt (wahrscheinlich)","Müller, Baumeister und Hammerherr");
 per("bsr","Barbara Schreier",11,"ebnath","∞ 1684 Ebnath","",{u:1});
-per("gsc","Georg Schenkl",12,"ebnath","um 1587 · † 18.4.1672 Steinach, Pfarrei Ebnath","Hüttenmeister");
+per("gsc","Georg Schenkl",12,"ebnath","um 1587 · begraben 18.4.1672 Steinach, Pfarrei Ebnath","Hüttenmeister",{u:1});
 per("jgk","Johann Georg Kürner",8,"burglengenfeld","um 1707 · † 1773 Burglengenfeld","Maurer");
 per("mkm","Margaretha, verh. Kürner",8,"burglengenfeld","um 1722 · † 1772 Burglengenfeld");
 per("ms2","Maria Schenkl",6,"ebnath","ledig");
@@ -684,10 +719,10 @@ const NS=9,stepOf=d=>Math.max(0,8-d);
 const relName=d=>d===0?"Ich":d===1?"Eltern":d===2?"Großeltern":d===3?"Urgroßeltern":d===4?"Ururgroßeltern":(d-2)+"× Urgroßeltern";
 const STEPNAME=["Älteste Vorfahren","5× Urgroßeltern","4× Urgroßeltern","3× Urgroßeltern","Ururgroßeltern","Urgroßeltern","Großeltern","Eltern","Ich"];
 const STEPTXT=[
- "Die ältesten bekannten Vorfahren: im Stiftland die Familie Schenkl in Ebnath, zurück bis zum Hüttenmeister Georg Schenkl um 1587. Im Naab-Tal reichen die Familien bis in die Mitte des 17. Jahrhunderts zurück, zu Erhard Liebl in Altenricht, in Böhmen bis zu Tomáš Jiřík in Hora, geboren um 1663.",
- "Im Naab-Tal leben die Familien als Bauern und Handwerker in den Dörfern rund um Burglengenfeld, im Stiftland die Schenkl in der Pfarrei Ebnath, in Böhmen die Přerost und Jirovec in Ústaleč. Aus Sachsen sind als Erste Gottlieb Jäckel in Tharandt und der Zimmermann Johann George Beger in Niedergorbitz bekannt.",
+ "Die ältesten bekannten Vorfahren: im Stiftland der Hüttenmeister Georg Schenkl, geboren um 1587. Im Naab-Tal reicht die Spur bis zu Erhard Liebl in Altenricht, in Böhmen bis zu Tomáš Jiřík in Hora (um 1663), in Sachsen bis zum Schneider Michael Schulze in Lichtenberg um 1700.",
+ "Im Naab-Tal leben die Familien als Bauern und Handwerker in den Dörfern rund um Burglengenfeld, im Stiftland die Schenkl in der Pfarrei Ebnath, in Böhmen die Wazlawik und Jiřík in Hora und die Přerost in Ústaleč. In Sachsen sind es Zimmerleute: Johann Gottfried Schulze in Lichtenberg im Erzgebirge und Johann George Beger in Niedergorbitz.",
  "Die Familien bleiben in ihren Dörfern. Im Stiftland kommen Kleinsterz und das oberfränkische Helmbrechts dazu. In Sachsen arbeitet Christian Friedrich Fischer als Schmied auf der Bergschmiede bei Pesterwitz.",
- "In Sachsen kommen Freiberg, Chemnitz und weitere Dörfer westlich von Dresden dazu. Damit sind alle vier Herkunftsräume breit vertreten: Naab-Tal, Sachsen, Stiftland und Böhmen.",
+ "In Sachsen führt der Weg aus dem Erzgebirgsdorf Lichtenberg nach Freiberg; dazu kommen Chemnitz und weitere Dörfer westlich von Dresden. Damit sind alle vier Herkunftsräume breit vertreten: Naab-Tal, Sachsen, Stiftland und Böhmen.",
  "Im Naab-Tal ziehen die Familien vom Dorf in die Stadt Burglengenfeld. In Sachsen leben sie in Freiberg und im Umland von Dresden.",
  "Die böhmischen Familien wandern aus: über Dätzingen in Württemberg nach Tirol und von Číhošť nach Mondsee.",
  "Die Großeltern kommen in Burglengenfeld, Dresden, Pechbrunn und Oberndorf bei Salzburg zur Welt.",
@@ -791,7 +826,8 @@ function buildView(key){
     dot.addEventListener("click",()=>showPlace(pl));
     d3.select(dot).append("title").text(PL[pl][0]);
     v.dots.push({pl,p,c,small,halo,dot,lab:null});
-    if(!small)v.boxes.push([p[0]-8,p[1]-8,p[0]+8,p[1]+8]);
+    const rm=Math.max(5,2.6+1.5*Math.sqrt(AT[pl].length+1)); // größter Radius, den der Punkt erreicht
+    v.dots[v.dots.length-1].rm=rm;if(!small)v.boxes.push([p[0]-rm,p[1]-rm,p[0]+rm,p[1]+rm]);
   });
   /* Ortsnamen: erste freie Lage rechts, links, oben, unten */
   const free=b=>b[0]>=2&&b[2]<=w-2&&b[1]>=(R?24:2)&&b[3]<=h-2&&!v.boxes.some(o=>b[0]<o[2]&&b[2]>o[0]&&b[1]<o[3]&&b[3]>o[1]);
@@ -804,7 +840,7 @@ function buildView(key){
     const ok=cand.find(c=>free(c[3]))||(must?cand[0]:null);
     if(!ok){t.remove();return null}
     t.setAttribute("text-anchor",ok[0]);t.setAttribute("x",ok[1]);t.setAttribute("y",ok[2]);v.boxes.push(ok[3]);return t};
-  v.dots.filter(d=>!d.small).sort((a,b)=>AT[b.pl].length-AT[a.pl].length).forEach(d=>{d.lab=put("lbl",PL[d.pl][0],d.p,5,w>200)});
+  v.dots.filter(d=>!d.small).sort((a,b)=>AT[b.pl].length-AT[a.pl].length).forEach(d=>{d.lab=put("lbl",PL[d.pl][0],d.p,d.rm,w>200)});
   if(!R)REF.forEach(r=>{const p=proj([r[1],r[2]]);if(p[0]<8||p[0]>w-8||p[1]<30||p[1]>h-62)return;
     if(v.boxes.some(o=>p[0]>o[0]-4&&p[0]<o[2]+4&&p[1]>o[1]-4&&p[1]<o[3]+4))return;
     v.boxes.push([p[0]-3,p[1]-3,p[0]+3,p[1]+3]);
@@ -939,8 +975,8 @@ function render(i){
 /* ---------- Einzelheiten ---------- */
 function closeCard(){sel=null;$("card").hidden=true;render(pos)}
 function cardHtml(h,c){const el=$("card");el.style.setProperty("--c",c);el.innerHTML=`<button class="x" type="button" aria-label="Schließen">×</button>`+h;el.hidden=false;el.querySelector(".x").onclick=closeCard;$("list").classList.remove("open")}
-function showPerson(id){
-  pause();sel=id;const P=PERS[id],L=LINES[P.line],s=SCOF[id];
+function personHtml(id){
+  const P=PERS[id],L=LINES[P.line],s=SCOF[id];
   let h=`<small>${esc(relName(P.d))}${L.side?" · "+esc(L.side)+" · "+esc(L.n):""}</small><strong>${esc(P.n)}</strong>`;
   h+=`<div class="m">${[P.b,P.r,placeNote(P)].filter(Boolean).map(esc).join(" · ")}</div>`;
   if(PAR[id])h+=`<div class="m">Eltern: ${PAR[id].map(p=>esc(PERS[p].n)).join(" und ")}</div>`;
@@ -948,8 +984,64 @@ function showPerson(id){
   {const o=TWIN[id];if(o)h+=`<p><b>Zweimal im Baum (weißer Ring):</b> ${esc(P.n)} ist wahrscheinlich auch über ${esc(PERS[CHILD[o]].n)} ein Vorfahr. Dann haben zwei seiner Nachkommen später geheiratet, ohne nahe verwandt zu sein. Belegt ist das nicht: Die Bücher nennen nur Namen und Dorf. Gezählt wird er einmal.</p>`}
   if(s)h+=`<p>${esc(s.txt)}</p>`;
   if(P.u)h+=`<p style="color:var(--amber)">Angaben unsicher oder unvollständig.</p>`;
-  cardHtml(h,L.c);render(Math.max(pos,P.step+.97));
+  return h;
 }
+function showPerson(id){
+  pause();sel=id;const P=PERS[id];
+  cardHtml(personHtml(id),LINES[P.line].c);render(Math.max(pos,P.step+.97));
+}
+/* ---------- Großer Stammbaum: quer, Ich links, älteste Vorfahren rechts, Namen an jedem Punkt ---------- */
+let big=null;
+const bigYears=P=>{const out=[];P.r.split(" · ").forEach(sg=>{const q=/wahrsch|vermutl|\?|etwa|unsicher| oder /.test(sg)?"?":"";let m;
+    if(m=/^\*\s*(?:[\d.]+\.)?(\d{4})/.exec(sg))out.push("*"+m[1]+q);else if(m=/^um (\d{4})/.exec(sg))out.push("um "+m[1]+q);
+    else if(m=/^†\s*(vor |nach |um )?(?:[\d.]+\.)?(\d{4})/.exec(sg))out.push("†"+(m[1]?" "+m[1]:"")+m[2]+q);else if(m=/^begraben (?:[\d.]+\.)?(\d{4})/.exec(sg))out.push("begr. "+m[1]+q)});
+  return out.join(" ")};
+function buildBig(){
+  const svg=d3.select("#bigTree");svg.on(".zoom",null).selectAll("*").remove();
+  const rh=22,top=44,left=26,gap=46;
+  const root=svg.append("g"),gL=root.append("g"),gN=root.append("g"),gH=svg.append("g");
+  const nodes=[],cw=Array(MAXD+1).fill(0);
+  IDS.forEach(id=>{const P=PERS[id],c=LINES[P.line].c,g=gN.append("g").attr("class","pn").style("cursor","pointer");
+    if(TWIN[id])g.append("circle").attr("r",7.6).attr("fill","none").attr("stroke","#fff").attr("stroke-width",1.2);
+    const dot=g.append("circle").attr("class","nd").attr("r",4.6).attr("fill",P.u||P.assumed?"#0b1220":c).attr("stroke",c).attr("stroke-width",1.6);
+    if(P.u||P.assumed)dot.attr("stroke-dasharray","2 1.6");
+    const tx=g.append("text").attr("class","bn"+(P.u?" u":"")).attr("x",11).attr("y",4).text(P.n),yr=bigYears(P);
+    if(yr)tx.append("tspan").attr("class","by").attr("dx",6).text(yr);
+    g.append("title").text(P.n+" · "+relName(P.d)+(TWIN[id]?" · steht zweimal im Baum":""));
+    g.on("click",e=>{e.stopPropagation();bigSelect(id)});
+    const tw=tx.node().getBBox().width;cw[P.d]=Math.max(cw[P.d],tw);
+    nodes.push({id,P,g:g.node(),tw})});
+  const hw=[];for(let d=0;d<=MAXD;d++){const h=gH.append("text").attr("class","bh").text(relName(d));hw[d]=h.node().getComputedTextLength();h.remove()}
+  const cx=[];let x=left;for(let d=0;d<=MAXD;d++){cx[d]=x;x+=Math.max(cw[d]+11,hw[d])+gap}
+  const W=x-gap+16,H=top+leafN*rh+16,X=id=>cx[PERS[id].d],Y=id=>top+(TX[id]+.5)*rh;
+  nodes.forEach(o=>o.g.setAttribute("transform",`translate(${X(o.id)},${Y(o.id)})`));
+  const links=[];
+  nodes.forEach(o=>{(PAR[o.id]||[]).forEach(p=>{const x0=X(o.id)+11+o.tw+5,y0=Y(o.id),x1=X(p)-7,y1=Y(p),xm=Math.max(x0+10,x1-gap+6),xc=(xm+x1)/2;
+    links.push({p,ch:o.id,el:gL.append("path").attr("d",`M${x0},${y0} L${xm},${y0} C${xc},${y0} ${xc},${y1} ${x1},${y1}`).attr("fill","none").attr("stroke",LINES[PERS[p].line].c).attr("stroke-width",1.3).attr("opacity",.6).node()})})});
+  const hb=gH.append("rect").attr("x",-4000).attr("y",0).attr("width",W+8000).attr("height",28).attr("fill","#0b1220ee");
+  for(let d=0;d<=MAXD;d++)gH.append("text").attr("class","bh").attr("x",cx[d]-5).attr("y",18).text(relName(d));
+  const zoom=d3.zoom().scaleExtent([.15,2.5]).on("zoom",e=>{const T=e.transform;root.attr("transform",T);gH.attr("transform",`translate(${T.x},0) scale(${T.k})`)});
+  svg.call(zoom).on("dblclick.zoom",null).on("click",()=>bigSelect(null));
+  const box=()=>{const w=$("bigWrap");return [w.clientWidth,w.clientHeight]};
+  big={svg,zoom,nodes,links,W,H,sel:null,
+    home(){const [,h]=box();svg.call(zoom.transform,d3.zoomIdentity.translate(8,h/2-Y("mark")))},
+    fit(){const [w,h]=box(),k=Math.min(w/W,(h-6)/H);svg.call(zoom.transform,d3.zoomIdentity.translate((w-W*k)/2,Math.max(0,(h-H*k)/2)).scale(k))},
+    by(f){svg.transition().duration(180).call(zoom.scaleBy,f)}};
+  big.home();
+}
+function bigSelect(id){
+  if(!big)return;big.sel=id;const set=new Set();
+  if(id){[id,TWIN[id]].filter(Boolean).forEach(s=>{let i=s;while(i){set.add(i);i=CHILD[i]}})}
+  big.nodes.forEach(o=>{o.g.setAttribute("opacity",!id||set.has(o.id)?1:.3)});
+  big.links.forEach(o=>{const on=id&&set.has(o.p)&&set.has(o.ch);o.el.setAttribute("opacity",!id?.6:on?1:.15);o.el.setAttribute("stroke-width",on?2.4:1.3)});
+  const el=$("bigCard");
+  if(!id){el.hidden=true;return}
+  el.style.setProperty("--c",LINES[PERS[id].line].c);
+  el.innerHTML=`<button class="x" type="button" aria-label="Schließen">×</button>`+personHtml(id);el.hidden=false;el.scrollTop=0;
+  el.querySelector(".x").onclick=()=>bigSelect(null);
+}
+function openBig(){pause();$("bigBox").hidden=false;buildBig();$("bigClose").focus()}
+function closeBig(){$("bigBox").hidden=true;$("bigCard").hidden=true;$("treeBig").focus()}
 function showPlace(pl){
   pause();sel=null;const ids=AT[pl].slice().sort((a,b)=>PERS[b].d-PERS[a].d);
   let h=`<small>Ort</small><strong>${esc(PL[pl][0])}</strong><ul>`;
@@ -991,7 +1083,7 @@ function statData(){
   const LN=["N","D","S","B"],Q=UIDS.map(i=>PERS[i]).filter(P=>P.d>=2); // namentlich erst ab den Großeltern
   const years=P=>{const o={};P.r.split("·").forEach(g=>{if(/wahrscheinlich|oder|bzw|vor |nach |–|belegt|überlieferung/i.test(g))return;
     let m=/^\s*\*\s*(\d{4})/.exec(g);if(m)o.b=+m[1];else if((m=/^\s*um (\d{4})/.exec(g))){o.b=+m[1];o.ca=1}
-    m=/†\s*(?:\d{1,2}\.\d{1,2}\.)?(\d{4})/.exec(g);if(m)o.d=+m[1]});return o};
+    m=/(?:†|begraben)\s*(?:\d{1,2}\.\d{1,2}\.)?(\d{4})/.exec(g);if(m)o.d=+m[1]});return o};
   Q.forEach(P=>{P.yr=years(P)});
   const ages=Q.filter(P=>P.yr.b&&P.yr.d&&P.yr.d>P.yr.b).map(P=>({P,a:P.yr.d-P.yr.b,ca:!!P.yr.ca}));
   const mean=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null,
@@ -1063,8 +1155,10 @@ $("cntH").onclick=openStats;
 $("statClose").onclick=()=>{$("statBox").hidden=true;$("cntH").focus()};
 $("statBox").onclick=e=>{if(e.target===$("statBox"))$("statBox").hidden=true};
 
+$("treeBig").onclick=openBig;$("bigClose").onclick=closeBig;$("bigFit").onclick=()=>big&&big.fit();$("bigIn").onclick=()=>big&&big.by(1.3);$("bigOut").onclick=()=>big&&big.by(1/1.3);
+$("bigLegend").innerHTML=ORDER.filter(l=>l!=="M").map(l=>`<span><i style="background:${LINES[l].c}"></i>${LINES[l].n}</span>`).join("")+`<span>gestrichelt: unsicher oder Ort angenommen</span>`;
 $("namesBtn").onclick=()=>$("list").classList.toggle("open");
-addEventListener("keydown",e=>{if(e.key===" "&&!/BUTTON|SELECT|INPUT/.test(e.target.tagName)){e.preventDefault();$("play").click()}if(e.key==="ArrowRight")$("next").click();if(e.key==="ArrowLeft")$("prev").click();if(e.key==="Escape"){if(!$("statBox").hidden)$("statBox").hidden=true;else if(!$("nameBox").hidden)$("nameBox").hidden=true;else closeCard()}});
+addEventListener("keydown",e=>{if(!$("bigBox").hidden){if(e.key==="Escape"){if(big&&big.sel)bigSelect(null);else closeBig()}return}if(e.key===" "&&!/BUTTON|SELECT|INPUT/.test(e.target.tagName)){e.preventDefault();$("play").click()}if(e.key==="ArrowRight")$("next").click();if(e.key==="ArrowLeft")$("prev").click();if(e.key==="Escape"){if(!$("statBox").hidden)$("statBox").hidden=true;else if(!$("nameBox").hidden)$("nameBox").hidden=true;else closeCard()}});
 $("legend").innerHTML=ORDER.filter(l=>l!=="M").map(l=>`<span data-l="${l}"><i style="background:${LINES[l].c}"></i>${LINES[l].n}</span>`).join("");
 $("steps").innerHTML=STEPNAME.map(n=>`<button type="button">${n}</button>`).join("");
 document.querySelectorAll("#steps button").forEach((b,j)=>{b.onclick=()=>go(j)});
@@ -1077,6 +1171,7 @@ try{
   const q=new URLSearchParams(location.search);
   if(q.has("t")){$("intro").style.display="none";render(+q.get("t"))}else render(NS);
   if(q.has("statistik")||location.hash==="#statistik"){$("intro").style.display="none";openStats()}
+  if(q.has("baum")){$("intro").style.display="none";openBig();if(q.get("baum")==="ganz")big.fit();else if(PERS[q.get("baum")])bigSelect(q.get("baum"))}
 }catch(err){$("cap").textContent="Karte konnte nicht geladen werden: "+err}
 </script>
 </body>
