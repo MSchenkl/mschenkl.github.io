@@ -21,7 +21,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 :focus-visible{outline:2px solid var(--teal);outline-offset:2px;border-radius:6px}
 svg{display:block}
 #app{position:fixed;inset:0;display:grid;gap:10px;padding:12px 14px 10px;
-  grid-template-columns:minmax(320px,34%) 1fr minmax(210px,22%);grid-template-rows:auto minmax(0,1fr) auto;
+  grid-template-columns:minmax(360px,40%) 1fr minmax(190px,19%);grid-template-rows:auto minmax(0,1fr) auto;
   grid-template-areas:"head head head" "left map lupes" "bar bar bar"}
 /* Kopf */
 #head{grid-area:head;display:flex;gap:16px;align-items:flex-end;justify-content:space-between}
@@ -107,7 +107,16 @@ h1 span{background:linear-gradient(100deg,var(--blue),var(--teal));-webkit-backg
 .dot{cursor:pointer}
 .scale{stroke:#7f93b4;stroke-width:1}
 .scalet{font-size:9.5px;fill:#7f93b4}
-#cap{position:absolute;left:10px;right:10px;bottom:10px;background:#0b1220d9;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:13.5px;line-height:1.45;color:#dbe6f6;z-index:2}
+#cap{--c:var(--blue);position:absolute;left:50%;bottom:12px;transform:translateX(-50%);width:calc(100% - 24px);max-width:660px;background:#0a1120f2;border:1px solid var(--line);border-left:4px solid var(--c);border-radius:12px;padding:10px 16px 13px 14px;box-shadow:0 10px 30px #0009;z-index:2;overflow:hidden;transition:border-color .4s}
+#capK{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--c);margin-bottom:3px;transition:color .4s}
+#capK:empty{display:none}
+#capT{display:block;font-size:15.5px;line-height:1.45;color:#f1f6ff;font-weight:500}
+#capP{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--c);opacity:.75}
+#cap.in{animation:capIn .7s cubic-bezier(.2,.7,.2,1)}
+@keyframes capIn{from{opacity:0;transform:translate(-50%,14px)}to{opacity:1;transform:translate(-50%,0)}}
+@media (prefers-reduced-motion:reduce){#cap.in{animation:none}}
+#steps button .s{display:none}
+@media (max-width:1500px){#steps button .s{display:inline}#steps button .l{display:none}}
 #legend{position:absolute;left:10px;top:8px;display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11.5px;color:var(--muted);z-index:2;pointer-events:none}
 #legend span{transition:opacity .25s;opacity:.55}
 #legend span.on{opacity:1;color:#fff}
@@ -189,7 +198,7 @@ select.btn{padding:0 8px}
   .stTiles{grid-template-columns:repeat(2,minmax(0,1fr))}
   .stGrid{grid-template-columns:1fr}
   #statBox .box{padding:18px 14px}
-  #cap{font-size:12px;padding:6px 9px}
+  #cap{bottom:8px;width:calc(100% - 16px);padding:7px 10px 9px 9px}#capT{font-size:12.5px;line-height:1.38}#capK{display:none}
   .lupe h3{font-size:9.5px;left:6px;top:5px}.lupe h3 small{display:none}
   #steps button{font-size:9px}
   #bar .row{flex-wrap:wrap;gap:8px}
@@ -218,7 +227,7 @@ select.btn{padding:0 8px}
   <section id="mapcol" class="panel view" aria-label="Gesamtkarte">
     <div id="v_main" style="position:absolute;inset:0"><svg role="img" aria-label="Karte von Süddeutschland, Sachsen, Böhmen und Salzburg"></svg></div>
     <div id="legend"></div>
-    <div id="cap"></div>
+    <div id="cap"><b id="capK"></b><span id="capT"></span><i id="capP"></i></div>
   </section>
 
   <section id="lupes" aria-label="Detailkarten">
@@ -461,8 +470,8 @@ per("jhv","Jan Hovorka",6,"cihost","Horní Bohušice Nr. 5 · *1763 Opatovice (w
 per("thv","Tomáš Hovorka",7,"cihost","aus Opatovice · um 1728 · ∞ 1759 Světlá nad Sázavou · † 1793 Horní Bohušice Nr. 5","Halbbauer",{u:1,assumed:1,w:"V: Trauung 1759 und Tod 1793 sind gelesen. Er stirbt in dem Haus, in dem Jan seit 1785 belegt ist, und Jan nennt zwei Söhne Tomáš. Vorfahr nur, wenn der 1763 in Opatovice geborene Jan der spätere Chalupner Jan Hovorka in Horní Bohušice Nr. 5 ist; das ist wahrscheinlich."});
 per("mnh","Magdalena Nevím",7,"cihost","*1737 Kunemil (wahrscheinlich) · ∞ 1759 Světlá nad Sázavou · † 1794 Horní Bohušice Nr. 5","",{u:1,assumed:1,w:"VD: Trauung 1759 und Tod am 14.5.1794 sind gelesen. Dass sie die am 9.2.1737 in Kunemil getaufte Magdalena ist, ist wahrscheinlich; dagegen steht nur das Sterbealter 67 von 1794. Vorfahrin nur, wenn der 1763 in Opatovice geborene Jan der spätere Chalupner Jan Hovorka in Horní Bohušice Nr. 5 ist; das ist wahrscheinlich."});
 per("jkh","Jakub Hovorka",8,"cihost","Opatovice","",{u:1,assumed:1,w:"V: Bekannt aus dem Traueintrag des Sohnes Tomáš vom 28.10.1759. Vorfahr nur, wenn der 1763 in Opatovice geborene Jan der spätere Chalupner Jan Hovorka in Horní Bohušice Nr. 5 ist; das ist wahrscheinlich."});
-per("mne","Matěj Nevím",8,"cihost","Kunemil","",{u:1,assumed:1,dup:"mnd",w:"V: Vater der Magdalena laut Traueintrag vom 28.10.1759; er ist derselbe Matěj Nevím wie der Vater der Dorota. An dieser Stelle Vorfahr nur, wenn der 1763 in Opatovice geborene Jan der spätere Chalupner Jan Hovorka in Horní Bohušice Nr. 5 ist; das ist wahrscheinlich."}); // dieselbe Person, zweiter Platz im Baum; wird nicht mitgezählt
-per("rnv2","Rosina, verh. Nevím",8,"cihost","Kunemil · † vor Oktober 1758","",{u:1,assumed:1,dup:"rnv",w:"V: Mutter der am 9.2.1737 in Kunemil getauften Magdalena. Dass dieser Täufling die Braut von 1759 ist, ist wahrscheinlich. An dieser Stelle Vorfahrin nur, wenn der 1763 in Opatovice geborene Jan der spätere Chalupner Jan Hovorka in Horní Bohušice Nr. 5 ist; das ist wahrscheinlich."}); // dieselbe Person, zweiter Platz im Baum; wird nicht mitgezählt
+per("mne","Matěj Nevím",8,"cihost","Kunemil · um 1697 · † 4.9.1781 (wahrscheinlich)","",{u:1,assumed:1,dup:"mnd",w:"V: Vater der Magdalena laut Traueintrag vom 28.10.1759; er ist derselbe Matěj Nevím wie der Vater der Dorota. An dieser Stelle Vorfahr nur, wenn der 1763 in Opatovice geborene Jan der spätere Chalupner Jan Hovorka in Horní Bohušice Nr. 5 ist; das ist wahrscheinlich."}); // dieselbe Person, zweiter Platz im Baum; wird nicht mitgezählt
+per("rnv2","Rosina, verh. Nevím",8,"cihost","Kunemil · † 2.4.1758","",{u:1,assumed:1,dup:"rnv",w:"V: Mutter der am 9.2.1737 in Kunemil getauften Magdalena. Dass dieser Täufling die Braut von 1759 ist, ist wahrscheinlich. An dieser Stelle Vorfahrin nur, wenn der 1763 in Opatovice geborene Jan der spätere Chalupner Jan Hovorka in Horní Bohušice Nr. 5 ist; das ist wahrscheinlich."}); // dieselbe Person, zweiter Platz im Baum; wird nicht mitgezählt
 per("kvl","Kateřina Vlček",6,"cihost","*1767 Druhanov · ∞ 1785 Horní Bohušice · † 1834 Horní Bohušice (wahrscheinlich)","",{assumed:1});
 per("vdu","Václav Dušátko",6,"cihost","*1778 Horní Bohušice · ∞ 1796 Horní Bohušice","Halbbauer",{assumed:1});
 per("kno","Kateřina Novák",6,"cihost","um 1779 · ∞ 1796 Horní Bohušice","",{assumed:1});
@@ -471,8 +480,8 @@ per("jbj","Josefa Bejchar",7,"cihost","um 1756 · † 1796 Horní Bohušice","",
 per("mnv","Matěj Novák",7,"cihost","Horní Bohušice Nr. 7 · um 1737 · ∞ 1772 · † 1813 Horní Bohušice (wahrscheinlich)","Halbbauer",{assumed:1});
 per("dnv","Dorota Nevím",7,"cihost","*1745 Kunemil (wahrscheinlich) · ∞ 1772 · Horní Bohušice","",{assumed:1});
 per("mno","Martin Novák",8,"cihost","Horní Bohušice","Häusler",{assumed:1});
-per("mnd","Matěj Nevím",8,"cihost","Kunemil","",{assumed:1});
-per("rnv","Rosina, verh. Nevím",8,"cihost","Kunemil · † vor Oktober 1758","",{u:1,assumed:1,w:"V: Mutter der am 30.10.1745 in Kunemil getauften Dorota Nevím. Dass dieser Täufling die Braut von 1772 ist, ist wahrscheinlich; eine andere Dorota Nevím steht 1739 bis 1757 nicht im Taufverzeichnis."});
+per("mnd","Matěj Nevím",8,"cihost","Kunemil · um 1697 · † 4.9.1781 (wahrscheinlich)","",{assumed:1});
+per("rnv","Rosina, verh. Nevím",8,"cihost","Kunemil · † 2.4.1758","",{u:1,assumed:1,w:"V: Mutter der am 30.10.1745 in Kunemil getauften Dorota Nevím. Dass dieser Täufling die Braut von 1772 ist, ist wahrscheinlich; eine andere Dorota Nevím steht 1739 bis 1757 nicht im Taufverzeichnis."});
 per("vvl","Václav Vlček",7,"cihost","Druhanov · im Kirchenbuch auch Vondrák · ∞ 1758 (wahrscheinlich)","",{assumed:1});
 per("mvl","Magdalena Bejchar",7,"cihost","Druhanov · ∞ 1758 (wahrscheinlich)","",{u:1,assumed:1,w:"L: Als Mutter der Kateřina ist sie nur mit dem Vornamen belegt. Ihr Geburtsname Bejchar stammt aus dem Traueintrag von 1758. Dass die Trauung vom 6.5.1758, die den Bräutigam Vondrák nennt, die der Eltern der Kateřina Vlček ist, ist wahrscheinlich."});
 per("vva","Václav Vlček",8,"cihost","Druhanov · † vor 1758","",{u:1,assumed:1,w:"V: Bekannt aus dem Traueintrag des Sohnes, in dem die Familie Vondrák heißt. Dass die Trauung vom 6.5.1758, die den Bräutigam Vondrák nennt, die der Eltern der Kateřina Vlček ist, ist wahrscheinlich."});
@@ -530,7 +539,7 @@ per("gpu","Georg Puerkes",8,"meldau","Neuschwand · um 1707 (wahrscheinlich) · 
 per("bpu","Barbara Carl",8,"meldau","*1703 Hofenstetten (wahrscheinlich) · ∞ 1735 Kemnath bei Fuhrn (wahrscheinlich) · Neuschwand","",{u:1,assumed:1,w:"VL: Als Frau des Georg Puerkes im Traueintrag der Tochter von 1759 nur mit dem Vornamen belegt. Ihr Geburtsname Carl stammt aus der Trauung vom 25.1.1735, die wahrscheinlich die ihre ist. Vorfahrin nur, wenn Barbara die Mutter des Martin Hofer ist; das ist wahrscheinlich."});
 per("mpu","Matthias Puerkes",9,"meldau","Sonnenried · begraben 31.7.1720 (wahrscheinlich)","Taglöhner",{u:1,assumed:1,w:"V: Bekannt aus dem Traueintrag des Sohnes Georg vom 25.1.1735. Vorfahr nur, wenn der Bräutigam von 1735 der Bauer Georg Puerkes in Neuschwand ist und dessen Tochter Barbara die Mutter des Martin Hofer; beides ist wahrscheinlich."});
 per("cpu","Catharina, verh. Puerkes",9,"meldau","Sonnenried · um 1665 · begraben 21.1.1735 (wahrscheinlich)","",{u:1,assumed:1,w:"V: Bekannt aus dem Traueintrag des Sohnes Georg vom 25.1.1735. Vorfahrin nur, wenn der Bräutigam von 1735 der Bauer Georg Puerkes in Neuschwand ist und dessen Tochter Barbara die Mutter des Martin Hofer; beides ist wahrscheinlich."});
-per("mca","Martin Carl",9,"meldau","Hofenstetten","Zimmermann",{u:1,assumed:1,w:"V: Bekannt aus dem Traueintrag der Tochter Barbara vom 25.1.1735. Vorfahr nur, wenn der Bräutigam von 1735 der Bauer Georg Puerkes in Neuschwand ist und dessen Tochter Barbara die Mutter des Martin Hofer; beides ist wahrscheinlich."});
+per("mca","Martin Carl",9,"meldau","Hofenstetten · begraben 26.4.1718 (wahrscheinlich)","Zimmermann",{u:1,assumed:1,w:"V: Bekannt aus dem Traueintrag der Tochter Barbara vom 25.1.1735. Vorfahr nur, wenn der Bräutigam von 1735 der Bauer Georg Puerkes in Neuschwand ist und dessen Tochter Barbara die Mutter des Martin Hofer; beides ist wahrscheinlich."});
 per("cca","Catharina, verh. Carl",9,"meldau","Hofenstetten · um 1669 · begraben 29.5.1739 (wahrscheinlich)","",{u:1,assumed:1,w:"V: Bekannt aus dem Traueintrag der Tochter Barbara vom 25.1.1735. Vorfahrin nur, wenn der Bräutigam von 1735 der Bauer Georg Puerkes in Neuschwand ist und dessen Tochter Barbara die Mutter des Martin Hofer; beides ist wahrscheinlich."});
 per("gkw","Georg Karl",9,"teublitz","Waltenhof, Pfarrei Wiefelsdorf · ∞ 1724 Wiefelsdorf","Halbbauer",{u:1,assumed:1,w:"V: Die Trauung von 1724 ist belegt. Vorfahr nur, wenn Catharina Karl, die Frau des Jakob Koller, das Kind des Paares Karl und Liebl ist (wahrscheinlich) und Jakob Koller der Vater der Margaretha ist (dazu gibt es einen offenen Widerspruch)."});
 per("bkw","Barbara Liebl",9,"teublitz","*1700 Waltenhof (wahrscheinlich) · ∞ 1724 Wiefelsdorf · † 1771 Waltenhof (wahrscheinlich)","",{u:1,assumed:1,w:"V: Die Trauung von 1724 ist belegt. Vorfahrin nur, wenn Catharina Karl, die Frau des Jakob Koller, das Kind des Paares Karl und Liebl ist (wahrscheinlich) und Jakob Koller der Vater der Margaretha ist (dazu gibt es einen offenen Widerspruch)."});
@@ -540,7 +549,7 @@ per("glw","Georg Liebl",10,"teublitz","Waltenhof · um 1655 · ∞ 1693 · begra
 per("elw","Elisabeth, verh. Liebl",10,"teublitz","Waltenhof · um 1660 · ∞ 1693 · † 1730 Waltenhof","",{u:1,assumed:1,w:"V: Elisabeth, Witwe Bauer, ist durch die Trauung von 1693 und die Taufen der Kinder belegt. Dass die 1700 getaufte Tochter Barbara die Braut von 1724 ist, ist wahrscheinlich. Vorfahrin nur, wenn Catharina Karl, die Frau des Jakob Koller, das Kind des Paares Karl und Liebl ist (wahrscheinlich) und Jakob Koller der Vater der Margaretha ist (dazu gibt es einen offenen Widerspruch)."});
 per("jkl","Johann Georg Koller",9,"teublitz","Ortsname unsicher gelesen (Loch) · † vor 1769","Söldner",{u:1,assumed:1,w:"VL: Nur aus dem Traueintrag des Sohnes Jakob von 1769 bekannt; der Ortsname ist wegen eines Lochs im Blatt unsicher gelesen. Vorfahr nur, wenn Jakob der Vater der Margaretha Koller ist; dazu gibt es einen offenen Widerspruch."});
 per("bkl","Barbara, verh. Koller",9,"teublitz","† vor 1769","",{u:1,assumed:1,w:"V: Nur aus dem Traueintrag des Sohnes Jakob von 1769 bekannt. Vorfahrin nur, wenn Jakob der Vater der Margaretha Koller ist; dazu gibt es einen offenen Widerspruch."});
-per("jaf","Johann Feuerer",9,"teublitz","Pettenhof, Pfarrei Dietldorf · ∞ 1727 Pettenhof","Bauer",{u:1,assumed:1,w:"L: Der Traueintrag des Sohnes Friedrich von 1770 nennt den Vater Jakob. Die Trauung von 1727 und die Taufen der Söhne nennen ihn Johann; Jakob hieß sein Vater. 1770 liegt sehr wahrscheinlich ein Schreibfehler vor."});
+per("jaf","Johann Feuerer",9,"teublitz","*1696 Pettenhof (wahrscheinlich) · ∞ 1727 Pettenhof","Bauer",{u:1,assumed:1,w:"DL: Dass er der am 20.2.1696 in Schmidmühlen getaufte Johann, Sohn des Bauern Jakob Feuerer in Pettenhof, ist, ist wahrscheinlich. Der Traueintrag des Sohnes Friedrich von 1770 nennt den Vater Jakob. Die Trauung von 1727 und die Taufen der Söhne nennen ihn Johann; Jakob hieß sein Vater. 1770 liegt sehr wahrscheinlich ein Schreibfehler vor."});
 per("mfe","Margaretha Schärl",9,"teublitz","um 1704 (wahrscheinlich) · ∞ 1727 Pettenhof · † 1760 Pettenhof (wahrscheinlich)","",{u:1,assumed:1,w:"D: Bekannt aus der Trauung von 1727 und dem Traueintrag des Sohnes Friedrich von 1770. Wahrscheinlich ist sie die am 13.6.1760 in Pettenhof mit 53 Jahren begrabene Margaretha Feuerer. Im Februar 1704 wird in Winbuch eine Anna Margaretha, Tochter des Johann Schärl, getauft, eine gleichnamige Schwester schon 1703; welche die Braut von 1727 ist, ist nicht gesichert."});
 per("jkf","Jakob Feuerer",10,"teublitz","Pettenhof · vor 1674","Bauer",{assumed:1});
 per("bfe","Barbara, verh. Feuerer",10,"teublitz","Pettenhof · um 1664 · begraben 8.5.1739 Pettenhof","",{assumed:1});
@@ -584,7 +593,7 @@ per("ash","Anna Maria, verh. Schubert",9,"freiberg","Lichtenberg im Erzgebirge �
 per("msb","Michael Schubert",10,"freiberg","Lichtenberg im Erzgebirge","Häusler",{u:1,assumed:1,w:"L: Im Traueintrag des Sohnes Hans vom 6.7.1685 als Vater genannt; der Eintrag ist stark verblasst, die Lesung ist wahrscheinlich."});
 per("csn","Christoph Schneider",8,"freiberg","Neuhausen im Erzgebirge · † vor 1761","Häusler und Leineweber",{assumed:1});
 per("jgk2","Johann Gottfried Köhler",7,"freiberg","*1736 Oberbobritzsch · ∞ 1758 Oberbobritzsch · † 1790 Oberbobritzsch","Hüfner, später Auszugsgärtner",{assumed:1});
-per("jdk","Johanna Dorothea Grimmer",7,"freiberg","*1737 Oberbobritzsch · ∞ 1758 Oberbobritzsch","",{assumed:1});
+per("jdk","Johanna Dorothea Grimmer",7,"freiberg","*1737 Oberbobritzsch · ∞ 1758 Oberbobritzsch · † 1811 Oberbobritzsch","",{assumed:1});
 per("gfk","Gottfried Köhler",8,"freiberg","Oberbobritzsch · im Kirchenbuch Göler · *1708 Oberbobritzsch · ∞ 1732 · † 1759 Oberbobritzsch","Halbhüfner, später Hüfner",{assumed:1});
 per("arr","Anna Maria Richter",8,"freiberg","um 1713 · ∞ 1732 Oberbobritzsch · † 1786 Oberbobritzsch (wahrscheinlich)","",{u:1,assumed:1,w:"VL: Ihr Familienname Richter ist unsicher gelesen. Die Taufe des Sohnes von 1736 nennt keine Mutter; da die Ehe von 1732 bis 1759 bestand, ist sie wahrscheinlich seine Mutter."});
 per("gfa","Gottfried Köhler",9,"freiberg","Oberbobritzsch · im Kirchenbuch Göler · † vor 1712","Halbhüfner und Maurer",{assumed:1});
@@ -593,9 +602,15 @@ per("mdf","Maria Dorothea Fröbel",8,"freiberg","*1713 Freiberg · ∞ 1733 Ober
 per("jgr","Johann George Grimmer",9,"freiberg","Oberbobritzsch · um 1669 · † 1716 Oberbobritzsch","Hüfner",{assumed:1});
 per("mgi","Maria, verh. Grimmer",9,"freiberg","Oberbobritzsch · ∞ 1704","",{u:1,assumed:1,w:"VL: Zweite Ehefrau des Johann George Grimmer seit 1704; ihr Familienname ist unsicher gelesen. Die Taufe von 1708 nennt keine Mutter. Dass der Sohn Johann Gottfried aus dieser zweiten Ehe stammt, ist wahrscheinlich."});
 per("gfr","Gottlob Fröbel",9,"freiberg","*1685 Oberbobritzsch (wahrscheinlich) · ∞ 1712","Hüfner",{assumed:1});
-per("ars","Anna Rosina Schneider",9,"freiberg","Oberbobritzsch · ∞ 1712","",{assumed:1});
-per("bfr","Balthasar Fröbel",10,"freiberg","Oberbobritzsch","Hüfner",{assumed:1});
-per("cso","Christoph Schneider",10,"freiberg","Oberbobritzsch","Hüfner",{assumed:1});
+per("ars","Anna Rosina Schneider",9,"freiberg","*1694 Oberbobritzsch (wahrscheinlich) · ∞ 1712","",{assumed:1});
+per("bfr","Balthasar Fröbel",10,"freiberg","Oberbobritzsch · um 1651 · ∞ 1673 · † 1719 Oberbobritzsch","Hüfner",{assumed:1});
+per("amf","Anna Maria, verh. Fröbel",10,"freiberg","Oberbobritzsch · ∞ 1673","",{assumed:1});
+per("nfr","Nicol Fröbel",11,"freiberg","Oberbobritzsch · † vor Oktober 1673","Hüfner",{assumed:1});
+per("cso","Christoph Schneider",10,"freiberg","Oberbobritzsch · ∞ 1689","Hüfner",{assumed:1});
+per("aro","Anna Rosina, verh. Schneider",10,"freiberg","*1671 Oberbobritzsch (wahrscheinlich) · ∞ 1689","",{assumed:1});
+per("csp","Caspar Schneider",11,"freiberg","Oberbobritzsch · † vor Juli 1694","Hüfner, Gerichtsschöppe und Vorsteher des Armenkastens",{assumed:1});
+per("mku","Martin Küngelmann",11,"freiberg","Oberbobritzsch · um 1633 · ∞ um 1656 · † 1716 Oberbobritzsch","Zimmermann und Hüfner",{u:1,assumed:1,w:"VL: Der Traueintrag von 1689 nennt als Brautvater einen Martin, Hüfner und Zimmermann; der Familienname ist dort nicht lesbar. Ein Martin Küngelmann mit denselben Berufen ist 1679 in Oberbobritzsch belegt und lässt am 3.4.1671 eine Tochter Anna Rosina taufen. Dass er der Brautvater ist, ist wahrscheinlich."});
+per("rmu","Rosina Müller",11,"freiberg","um 1634 · ∞ um 1656 · † 1696 Oberbobritzsch","",{u:1,assumed:1,w:"V: Frau des Martin Küngelmann; laut Sterbeeintrag vom 4.1.1696 war sie 39 Jahre verheiratet und damit die Mutter der 1671 geborenen Anna Rosina. Vorfahrin nur, wenn diese Anna Rosina die Braut von 1689 ist; das ist wahrscheinlich."});
 per("arb","Anna Maria Rumberg",7,"pesterwitz","*1732 Burgk · ∞ 1758 Unkersdorf · † 1788 Pesterwitz","",{u:1,w:"V: Ihre eigenen Daten sind belegt, ebenso ihre Tochter Anna Regina von 1768. Vorfahrin nur, wenn die am 9.6.1768 in Unkersdorf getaufte Anna Regina die Braut von 1794 ist; das ist sehr wahrscheinlich."});
 per("hgr","Hans Georg Rumberg",8,"pesterwitz","Burgk · ∞ 1731 Döhlen","Maurer",{u:1,assumed:1,w:"V: Die Trauung von 1731 ist belegt. Vorfahr nur, wenn die am 9.6.1768 in Unkersdorf getaufte Anna Regina die Braut von 1794 ist; das ist sehr wahrscheinlich."});
 per("amk","Anna Maria Körner",8,"pesterwitz","aus Birkigt · ∞ 1731 Döhlen","",{u:1,assumed:1,w:"V: Die Trauung von 1731 ist belegt. Vorfahrin nur, wenn die am 9.6.1768 in Unkersdorf getaufte Anna Regina die Braut von 1794 ist; das ist sehr wahrscheinlich."});
@@ -615,8 +630,11 @@ per("jcj","Johanna Christiana Jäckel",6,"tharandt","aus Tharandt · Familiennam
 per("gja","Gottlieb Jäckel",7,"tharandt","Tharandt · † vor 1808","Bürger in Tharandt",{u:1,w:"L: Nur aus dem Taufeintrag des Enkels von 1808 bekannt; der Familienname ist nicht eindeutig zu lesen (Jäckel oder Fäckel)."});
 per("jgb","Johann Gottlob Beger",6,"niedergorbitz","*1760 Niedergorbitz · ∞ 1794 Briesnitz · † vor 1829","Nachbar und Schneider");
 per("jge","Johann George Beger",7,"niedergorbitz","Niedergorbitz · um 1728 · ∞ 1753 Briesnitz · † 1794 Niedergorbitz","Nachbar und Zimmermann");
-per("ers","Eva Rosina Schultze",7,"niedergorbitz","in Niedergorbitz · ∞ 1753 Briesnitz · † vor 1794");
-per("jsu","Johann Schultze",8,"niedergorbitz","Niedergorbitz · † vor 1753","Nachbar");
+per("ers","Eva Rosina Schultze",7,"niedergorbitz","*1728 Niedergorbitz · ∞ 1753 Briesnitz · † vor 1794");
+per("jsu","Johann Schultze",8,"niedergorbitz","Niedergorbitz · ∞ 1722 Briesnitz · † vor 1753","Nachbar und Richter");
+per("rfy","Rosina Frey",8,"niedergorbitz","aus Niedergorbitz · ∞ 1722 Briesnitz");
+per("jsa","Johann Schultze der Ältere",9,"niedergorbitz","1722 als Vater des Bräutigams genannt · Wohnort nicht sicher lesbar","Nachbar",{assumed:1});
+per("jfy","Johann Frey",9,"niedergorbitz","Niedergorbitz · 1722 als Brautvater genannt","Nachbar und Zimmermann");
 per("abg","Ambrosius Beger",8,"niedergorbitz","† vor 1753 · Ortsname im Buch nicht lesbar","Nachbar",{assumed:1});
 per("ssc","Stephan Schraml",6,"helmbrechts","aus Helmbrechts");
 per("lro","Laurentius Rosner",6,"kleinsterz","","Bauer");
@@ -755,8 +773,13 @@ sc("B",["jhv","kvl"],"tho","1803","Tomáš Hovorka wird am 21.12.1803 in Horní 
 sc("B",["vdu","kno"],"adu","1807","Anna Dušátko wird am 28.6.1807 in Horní Dlužiny geboren. Ihr Vater ist der Halbbauer Václav Dušátko, ihre Mutter Kateřina, Tochter des Matěj Novák und der Dorota. Die Eltern heiraten am 12.4.1796 in Horní Bohušice.");
 sc("B",["mmr"],"amj","1853","Anna Marek wird am 13.7.1853 in Zdeslavice Nr. 4 bei Číhošť geboren. Sie ist die Tochter der ledigen Maria Marek, also unehelich geboren; die Vaterspalte im Taufbuch ist leer.");
 sc("B",["jh","amj"],"jho","1880","Der Maurer Johann Hovorka und Anna Marek ziehen nach Mondsee. Dort wird am 26.11.1880 Tochter Josefa geboren.");
-sc("D",["cso"],"ars","vor 1712","Anna Rosina ist laut Traueintrag vom 14.11.1712 die Tochter des Hüfners Christoph Schneider in Oberbobritzsch.");
-sc("D",["bfr"],"gfr","vor 1712","Gottlob Fröbel ist laut Traueintrag vom 14.11.1712 der Sohn des Hüfners Balthasar Fröbel in Oberbobritzsch.");
+sc("D",["nfr"],"bfr","vor 1673","Balthasar Fröbel ist laut Traueintrag vom 20.10.1673 der Sohn des verstorbenen Hüfners Nicol Fröbel in Oberbobritzsch.");
+sc("D",["mku","rmu"],"aro","1671","Anna Rosina ist laut Traueintrag vom Oktober 1689 die Tochter eines Martin, Hüfner und Zimmermann in Oberbobritzsch. Wahrscheinlich ist sie die am 2.4.1671 geborene Tochter des Martin Küngelmann und seiner Frau Rosina, geborene Müller.",{u:1});
+sc("D",["jfy"],"rfy","vor 1722","Rosina ist laut Traueintrag vom 13.1.1722 in Briesnitz die Tochter des Johann Frey, Nachbar und Zimmermann in Niedergorbitz.");
+sc("D",["jsa"],"jsu","vor 1722","Johann Schultze ist laut Traueintrag vom 13.1.1722 in Briesnitz der Sohn des gleichnamigen Johann Schultze, eines alten Nachbarn; der Wohnort des Vaters ist nicht sicher lesbar.");
+sc("D",["csp"],"cso","vor 1689","Christoph Schneider ist laut Traueintrag vom Oktober 1689 der Sohn des Caspar Schneider, Hüfner, Gerichtsschöppe und Vorsteher des Armenkastens in Oberbobritzsch.");
+sc("D",["cso","aro"],"ars","1694","Anna Rosina ist laut Traueintrag vom 14.11.1712 die Tochter des Hüfners Christoph Schneider in Oberbobritzsch. Wahrscheinlich ist sie die am 25.7.1694 geborene Tochter Rosina; die Eltern hatten im Oktober 1689 geheiratet, die Mutter heißt ebenfalls Anna Rosina.");
+sc("D",["bfr","amf"],"gfr","vor 1712","Gottlob Fröbel ist laut Traueintrag vom 14.11.1712 der Sohn des Hüfners Balthasar Fröbel in Oberbobritzsch. Seine Mutter ist Anna Maria, die Balthasar am 20.10.1673 geheiratet hat; sein Sterbeeintrag von 1719 nennt nur diese eine Ehe.");
 sc("D",["gsa"],"gsz","1659","George wird am 2.5.1659 in Lichtenberg getauft, als Sohn eines George Schulze. Er wird Schneider und stirbt am 10.2.1727 mit 67 Jahren.");
 sc("D",["gfr","ars"],"mdf","1713","Maria Dorothea wird am 15.7.1713 in Freiberg geboren, im Haus eines Maurers in der Neuen Gasse, als Tochter eines Hüfners Fröbel aus Oberbobritzsch und seiner Frau Rosina, geborene Schneider. Das Freiberger Taufbuch nennt den Vater Gabriel, wahrscheinlich ein Versehen für Gottlob: Gottlob Fröbel hatte am 14.11.1712 Anna Rosina Schneider geheiratet, und das Sterbealter von 1782 führt genau auf diesen Tag.");
 sc("D",["jgr","mgi"],"jgg","1708","Johann Gottfried Grimmer ist laut Traueintrag von 1733 der Sohn des verstorbenen Hüfners Johann George Grimmer in Oberbobritzsch. Wahrscheinlich ist er der am 23.2.1708 geborene Sohn; die Mutter ist dann wahrscheinlich Maria, die zweite Ehefrau des Vaters seit 1704. Der Vater stirbt am 13.10.1716 mit 46 Jahren.",{u:1});
@@ -788,7 +811,7 @@ sc("D",["gsz","msc"],"msz","1688","Michael wird am 18.8.1688 in Lichtenberg geta
 sc("D",["hsb","ash"],"ams","1690","Anna Maria wird am 11.10.1690 in Lichtenberg getauft, als Tochter des Schmieds Hans Schubert. Er hatte am 6.7.1685 eine Anna Maria geheiratet; sie stirbt 1728 als seine Ehefrau.");
 sc("D",["gfk","arr"],"jgk2","1736","Johann Gottfried wird am 29.12.1736 in Oberbobritzsch geboren, als ältester Sohn des Hüfners Gottfried Köhler; das Kirchenbuch schreibt Göler. Die Mutter nennt der Taufeintrag nicht; wahrscheinlich ist es Anna Maria Richter, die Gottfried 1732 geheiratet hatte. Er heiratet am 21.11.1758 und stirbt am 8.8.1790.");
 sc("D",["jgg","mdf"],"jdk","1737","Johanna Dorothea wird am 18.8.1737 in Oberbobritzsch geboren, als älteste Tochter des Hüfners Johann Gottfried Grimmer. Er hatte im November 1733 Maria Dorothea Fröbel geheiratet.");
-sc("D",["jsu"],"ers","vor 1753","Eva Rosina ist laut Traueintrag vom 1.3.1753 die mittlere Tochter des verstorbenen Johann Schultze, Nachbar in Niedergorbitz.");
+sc("D",["jsu","rfy"],"ers","1728","Eva Rosina wird im August 1728 in Niedergorbitz geboren und am 26.8.1728 in Briesnitz getauft. Der Taufeintrag nennt die Eltern: Johann Schultze, Nachbar in Niedergorbitz, und Rosina, geborene Frey.");
 sc("D",["abg"],"jge","vor 1753","Johann George ist laut Traueintrag vom 1.3.1753 der jüngste Sohn des verstorbenen Ambrosius Beger. Dieser war Nachbar in einem Ort, dessen Name im Buchfalz nicht lesbar ist.");
 sc("D",["bru"],"hgr","vor 1731","Johann George Rumberg, Maurer, ist laut Traueintrag vom 27.6.1731 in Döhlen der Sohn des Maurermeisters Balthasar Rumberg in Deuben.",{u:1});
 sc("D",["akr"],"amk","vor 1731","Anna Maria ist laut Traueintrag vom 27.6.1731 in Döhlen die Tochter des Andreas Körner in Birkigt.",{u:1});
@@ -811,20 +834,24 @@ const DEPTH={mark:0};(function walk(id){(PAR[id]||[]).forEach(p=>{DEPTH[p]=DEPTH
 const IDS=Object.keys(DEPTH),MAXD=Math.max(...IDS.map(i=>DEPTH[i])),UIDS=IDS.filter(i=>!PERS[i].dup); // UIDS: jede Person einmal
 const TWIN={};IDS.forEach(i=>{const o=PERS[i].dup;if(o){TWIN[i]=o;TWIN[o]=i}}); // Ahnenschwund: dieselbe Person an zwei Stellen im Baum
 document.getElementById("cntP").textContent=UIDS.length-1;document.getElementById("cntG").textContent=MAXD+1;document.getElementById("cntH").textContent="Statistik: "+(UIDS.length-1)+" Vorfahren · "+(MAXD+1)+" Generationen"; // gezählt, nicht hinterlegt
-const NS=9,stepOf=d=>Math.max(0,8-d);
+const NS=11,stepOf=d=>Math.max(0,10-d);
 const relName=d=>d===0?"Ich":d===1?"Eltern":d===2?"Großeltern":d===3?"Urgroßeltern":d===4?"Ururgroßeltern":(d-2)+"× Urgroßeltern";
-const STEPNAME=["Älteste Vorfahren","5× Urgroßeltern","4× Urgroßeltern","3× Urgroßeltern","Ururgroßeltern","Urgroßeltern","Großeltern","Eltern","Ich"];
+const STEPSHORT=["Älteste","7×","6×","5×","4×","3×","Urur","Urgroß","Groß","Eltern","Ich"];
+const STEPNAME=["Älteste Vorfahren","7× Urgroßeltern","6× Urgroßeltern","5× Urgroßeltern","4× Urgroßeltern","3× Urgroßeltern","Ururgroßeltern","Urgroßeltern","Großeltern","Eltern","Ich"];
 const STEPTXT=[
- "Die ältesten bekannten Vorfahren: im Stiftland der Hüttenmeister Georg Schenkl, geboren um 1587. Im Naab-Tal reicht die Spur bis zu Erhard Liebl in Altenricht, in Böhmen bis zu Tomáš Jiřík in Hora (um 1663), in Sachsen bis zum Schmied Hans Schubert in Lichtenberg, geboren um 1653.",
- "Im Naab-Tal leben die Familien als Bauern und Handwerker in den Dörfern rund um Burglengenfeld, im Stiftland die Schenkl in der Pfarrei Ebnath, in Böhmen die Wazlawik und Jiřík in Hora und die Přerost in Ústaleč. In Sachsen sind es Zimmerleute: Johann Gottfried Schulze in Lichtenberg im Erzgebirge und Johann George Beger in Niedergorbitz.",
- "Die Familien bleiben in ihren Dörfern. Im Stiftland kommen Kleinsterz und das oberfränkische Helmbrechts dazu. In Sachsen arbeitet Christian Friedrich Fischer als Schmied auf der Bergschmiede bei Pesterwitz.",
- "In Sachsen führt der Weg aus dem Erzgebirgsdorf Lichtenberg nach Freiberg; dazu kommen Chemnitz und weitere Dörfer westlich von Dresden. Damit sind alle vier Herkunftsräume breit vertreten: Naab-Tal, Sachsen, Stiftland und Böhmen.",
- "Im Naab-Tal ziehen die Familien vom Dorf in die Stadt Burglengenfeld. In Sachsen leben sie in Freiberg und im Umland von Dresden.",
- "Die böhmischen Familien wandern aus: über Dätzingen in Württemberg nach Tirol und von Číhošť nach Mondsee.",
+ "Am weitesten zurück reicht die Spur im Stiftland: wahrscheinlich bis zum Hüttenmeister Georg Schenkl in Steinach, geboren um 1587. In den anderen Räumen stehen Bauern und Häusler am Anfang, viele nur aus einem einzigen Eintrag im Kirchenbuch bekannt.",
+ "In Lichtenberg im Erzgebirge leben der Hufschmied Hans Schubert und der Schneider George Schulze; ihre Kinder heiraten 1714. In Altenricht an der Naab wird 1669 der Bauer Georg Liebl geboren, in Ebnath 1725 der Zimmermann Johann Adam Schenkl.",
+ "In Oberbobritzsch bei Freiberg sitzen Gottfried Köhler und Johann Gottfried Grimmer als Hüfner auf ihren Höfen. In Böhmen kommen die Dörfer um Světlá nad Sázavou dazu. In Burglengenfeld arbeitet der Maurer Johann Georg Kürner.",
+ "Viele sind Zimmerleute: Johann Gottfried Schulze in Lichtenberg, Johann George Beger in Niedergorbitz, Paul Krempl in Burglengenfeld und die Schenkl in Schwarzenreuth bei Ebnath. In Böhmen leben die Přerost als Bauern in Ústaleč, die Wazlawik und Jiřík in Hora.",
+ "Die Familien bleiben in ihren Dörfern. Im Stiftland kommen Kleinsterz und das oberfränkische Helmbrechts dazu. Bei Pesterwitz in Sachsen pachtet der Huf- und Waffenschmied Christian Friedrich Fischer die Bergschmiede.",
+ "In Sachsen führt der Weg aus dem Erzgebirgsdorf Lichtenberg nach Freiberg; Chemnitz und Weistropp kommen dazu. In Burglengenfeld wird 1820 der Maurer Konrad Karl geboren, in Hora heiraten 1829 Martin Wazlawik und Anna Jiřík.",
+ "Im Naab-Tal ziehen die Liebl vom Dorf Büchelkühn in die Stadt Burglengenfeld. Aus Bauern werden Arbeiter: Bergleute in Niedergorbitz und Ponholz, ein Tagarbeiter in Ebnath, ein Taglöhner in Ústaleč.",
+ "Die böhmischen Familien wandern aus: die Přerost über Dätzingen in Württemberg nach Tirol, die Hovorka von Číhošť nach Mondsee. 1880 kommen Wenzel Přerost in St. Johann und Josefa Howorka in Mondsee zur Welt.",
  "Die Großeltern kommen in Burglengenfeld, Dresden, Pechbrunn und Oberndorf bei Salzburg zur Welt.",
  "Alle Linien laufen in München zusammen. Die Großeltern väterlicherseits heiraten 1939 im Münchner Dom, der Weg der Mutterseite ist noch offen.",
  "In Landsberg am Lech geboren, heute in München."];
 const CENT=Math.floor((Math.min(...IDS.map(i=>{const m=/(?:\*|um )(\d{4})/.exec(PERS[i].r);return m?+m[1]:9999}))-1)/100)+1; // Jahrhundert des ältesten Geburtsjahrs
+const DUR=STEPTXT.map(x=>Math.max(8,3+x.split(/\s+/).length/3.2)); // Sekunden je Schritt bei Tempo 1: Lesezeit nach Textlänge
 const ENDTXT="Vom "+CENT+". Jahrhundert bis heute: vier Herkunftsräume, ein Ziel. Punkt im Baum oder Ort auf der Karte antippen für Einzelheiten.";
 IDS.forEach(id=>{const P=PERS[id];P.d=DEPTH[id];P.step=stepOf(P.d);
   P.line=P.d<=1?"M":(SCOF[id]?SCOF[id].br:SC.find(s=>s.par.includes(id)).br);
@@ -965,11 +992,12 @@ function buildView(key){
 function buildTree(){
   const box=$("treeBox"),w=box.clientWidth,narrow=innerWidth<=900,rh=narrow?14:Math.max(24,Math.min(38,Math.floor((innerHeight-400)/(MAXD+1)))),top=narrow?4:8,h=top*2+(MAXD+1)*rh;
   const svg=d3.select("#tree").attr("width",w).attr("height",h).attr("viewBox",`0 0 ${w} ${h}`);svg.selectAll("*").remove();
-  const gut=104,x=id=>gut+(TX[id]+.5)*(w-gut-8)/leafN,y=d=>top+(MAXD-d)*rh+rh/2;
+  const gut=50,x=id=>gut+(TX[id]+.5)*(w-gut-8)/leafN,y=d=>top+(MAXD-d)*rh+rh/2;
   const t={bands:[],lbls:[],links:[],nodes:[],x,y};
   for(let d=MAXD;d>=0;d--){
     t.bands[d]=svg.append("rect").attr("class","band").attr("x",4).attr("y",top+(MAXD-d)*rh+1).attr("width",w-8).attr("height",rh-2).attr("rx",5).attr("opacity",0).node();
-    t.lbls[d]=svg.append("text").attr("class","rowlbl").attr("x",12).attr("y",y(d)+3.5).text(relName(d)).node();
+    t.lbls[d]=svg.append("text").attr("class","rowlbl").attr("x",11).attr("y",y(d)+3.5).text(d===0?"Ich":d===1?"Eltern":d===2?"Groß":d===3?"Ur":d===4?"Urur":(d-2)+"×").node();
+    d3.select(t.lbls[d]).append("title").text(relName(d));
   }
   const gL=svg.append("g"),gN=svg.append("g");
   IDS.forEach(id=>{(PAR[id]||[]).forEach(p=>{
@@ -1011,6 +1039,7 @@ function buildList(s){
   el.querySelectorAll("button").forEach(b=>{b.onclick=()=>showPerson(b.dataset.id)});
 }
 function lineOfSel(){const set=new Set();if(sel&&PERS[sel]){let i=sel;while(i){set.add(i);i=CHILD[i]}}return set}
+let capS=-1;
 function render(i){
   pos=Math.max(0,Math.min(NS,i));
   const fin=pos>=NS,s=fin?NS:Math.floor(pos),f=fin?1:pos-s,ls=s,al=activeLine(s,f),selSet=lineOfSel();
@@ -1019,7 +1048,10 @@ function render(i){
   $("nowK").textContent=fin?"Schlussbild":"Generation "+(g0===g1?g0:g0+"–"+g1)+" von "+(MAXD+1);}
   $("nowG").textContent=fin?"Alle Wege":STEPNAME[s];
   const S=STEPS[Math.min(ls,NS-1)];$("nowY").textContent=fin?CENT+". Jahrhundert bis heute":S.y0?(S.y0===S.y1?"geboren "+S.y0:"geboren ca. "+S.y0+"–"+S.y1):"";
-  $("cap").textContent=fin?ENDTXT:STEPTXT[s];
+  {const yl=$("nowY").textContent,Ls=fin?[]:STEPS[s].lines,cl=al||(f<.5?Ls[0]:Ls[Ls.length-1]);
+  $("capK").textContent=fin?"":STEPNAME[s]+(yl?" · "+yl:"");$("capT").textContent=fin?ENDTXT:STEPTXT[s];
+  $("cap").style.setProperty("--c",fin?"#7f93b4":LINES[cl].c);$("capP").style.width=(fin?0:f*100)+"%";
+  if(capS!==s){capS=s;const c=$("cap");c.classList.remove("in");void c.offsetWidth;c.classList.add("in")}}
   document.querySelectorAll("#legend span").forEach(e=>e.classList.toggle("on",fin||e.dataset.l===al));
   document.querySelectorAll("#steps button").forEach((e,j)=>e.classList.toggle("on",!fin&&j===s));
   $("slider").value=pos;
@@ -1157,11 +1189,10 @@ function showPlace(pl){
 
 /* ---------- Wiedergabe ---------- */
 let playing=false,last=0;
-const SEC=8; // Sekunden je Generation bei Tempo 1
 function tick(ts){
   if(!playing)return;
   const dt=Math.min(.1,(ts-last)/1000);last=ts;
-  let i=pos+dt*(+$("speed").value)/SEC;
+  let i=pos+dt*(+$("speed").value)/DUR[Math.min(NS-1,Math.floor(pos))];
   if(i>=NS){i=NS;playing=false;$("play").textContent="↻ Nochmal"}
   render(i);
   if(playing)requestAnimationFrame(tick);
@@ -1264,7 +1295,7 @@ $("bigLegend").innerHTML=ORDER.filter(l=>l!=="M").map(l=>`<span><i style="backgr
 $("namesBtn").onclick=()=>$("list").classList.toggle("open");
 addEventListener("keydown",e=>{if(!$("bigBox").hidden){if(e.key==="Escape"){if(big&&big.sel)bigSelect(null);else closeBig()}return}if(e.key===" "&&!/BUTTON|SELECT|INPUT/.test(e.target.tagName)){e.preventDefault();$("play").click()}if(e.key==="ArrowRight")$("next").click();if(e.key==="ArrowLeft")$("prev").click();if(e.key==="Escape"){if(!$("statBox").hidden)$("statBox").hidden=true;else if(!$("nameBox").hidden)$("nameBox").hidden=true;else closeCard()}});
 $("legend").innerHTML=ORDER.filter(l=>l!=="M").map(l=>`<span data-l="${l}"><i style="background:${LINES[l].c}"></i>${LINES[l].n}</span>`).join("");
-$("steps").innerHTML=STEPNAME.map(n=>`<button type="button">${n}</button>`).join("");
+$("steps").innerHTML=STEPNAME.map((n,j)=>`<button type="button" title="${n}"><span class="l">${n}</span><span class="s">${STEPSHORT[j]}</span></button>`).join("");
 document.querySelectorAll("#steps button").forEach((b,j)=>{b.onclick=()=>go(j)});
 let rz,lastSz="";const rebuild=()=>{const m=$("mapcol"),k=m.clientWidth+"x"+m.clientHeight+"x"+innerWidth;if(!world||k===lastSz)return;lastSz=k;build();render(pos)};
 addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(rebuild,150)});
