@@ -681,7 +681,7 @@ sc("N",["jl1","me"],"jl2","1829","Zwei Dörfer bei Schwandorf: Margaretha Eigl k
 sc("N",["jl2","mi"],"jl3","1859","Joseph Liebl, Tagelöhner, und Maria Igl heiraten am 16.6.1857 in Burglengenfeld. Beide ziehen vom Land in die Stadt.");
 sc("N",["jl3","wk"],"jol","1882","Joseph Liebl heiratet 1882 Walburga Karl. Ihr Sohn Johann wird Fabrikarbeiter in Burglengenfeld.");
 sc("N",["bb"],"jb","nach 1860","Johann Braun ist Bergarbeiter in Ponholz. Seine Geburt ist nicht gefunden, sein Vater ist unbekannt.",{u:1});
-sc("N",["jsn","mr"],"amr","1861","Unehelich geboren in Oberschlag bei Bubach am Forst. Als Vater gibt das Taufbuch Johann Schneider aus Hohenwart an.");
+sc("N",["jsn","mr"],"amr","1861","Anna Maria Reil wird 1861 in Oberschlag bei Bubach am Forst unehelich geboren; ihre Mutter ist die Söldnerstochter Margarethe Reil. Als Vater gibt das Taufbuch Johann Schneider aus Hohenwart an.");
 sc("N",["jb","amr"],"mb","1891","Johann Braun heiratet am 7.1.1891 die verwitwete Anna Maria Bizer, geborene Reil. Tochter Maria wird in Pirkensee geboren.");
 sc("N",["jol","mb"],"gm","1920","Johann Liebl und Maria Braun leben in Burglengenfeld. Dort wird am 8.10.1920 Tochter Brigitta geboren, meine Großmutter.");
 /* Mutterseite · Sachsen */
@@ -1119,6 +1119,7 @@ function personHtml(id){
   if(CHILD[id])h+=`<div class="m">Kind in direkter Linie: ${esc(PERS[CHILD[id]].n)}</div>`;
   {const o=TWIN[id];if(o)h+=`<p><b>Zweimal im Baum (weißer Ring):</b> ${esc(P.n)} ist wahrscheinlich auch über ${esc(PERS[CHILD[o]].n)} ein Vorfahr. Dann haben zwei seiner Nachkommen später geheiratet, ohne nahe verwandt zu sein. Belegt ist das nicht: Die Bücher nennen nur Namen und Dorf. Gezählt wird er einmal.</p>`}
   if(s)h+=`<p>${esc(s.txt)}</p>`;
+  else if(CHILD[id]&&SCOF[CHILD[id]])h+=`<p>${esc(SCOF[CHILD[id]].txt)}</p>`; // ohne eigene Eltern im Baum: der Eintrag, der diese Person nennt
   h+=whyHtml(P);
   return h;
 }
@@ -1183,7 +1184,7 @@ function showPlace(pl){
   let h=`<small>Ort</small><strong>${esc(PL[pl][0])}</strong><ul>`;
   ids.forEach(i=>{h+=`<li>${esc(PERS[i].n)} <span>${esc(relName(PERS[i].d))}${PERS[i].r?" · "+esc(PERS[i].r):""}</span></li>`});
   if(pl==="muenchen")h+=`<li>Mark Schenkl <span>heute</span></li>`;
-  if(!ids.length&&pl!=="muenchen")h+=`<li><span>Zwischenstation (Heirat 1870)</span></li>`;
+  if(!ids.length&&pl!=="muenchen")SC.filter(s=>s.via.includes(pl)).forEach(s=>{h+=`<li>Zwischenstation <span>${esc(s.txt)}</span></li>`});
   cardHtml(h+"</ul>",LINES[PLLINE[pl]].c);render(pos);
 }
 
