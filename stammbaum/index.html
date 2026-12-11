@@ -908,7 +908,7 @@ function buildView(key){
     if(proj.scale()>90000){ // nicht beliebig weit hineinzoomen, dann aber neu mittig setzen
       const b0=d3.geoBounds({type:"MultiPoint",coordinates:R.pl.map(p=>[PL[p][1],PL[p][2]])}),c=[(b0[0][0]+b0[1][0])/2,(b0[0][1]+b0[1][1])/2];
       proj.scale(90000);const q=proj(c),t=proj.translate();proj.translate([t[0]+(20+w-mx)/2-q[0],t[1]+(34+h-18)/2-q[1]])}}
-  else proj=d3.geoMercator().fitExtent([[4,26],[w-4,h-58]],{type:"MultiPoint",coordinates:[[8.7,47.3],[15.5,47.3],[15.5,51.25],[8.7,51.25]]});
+  else proj=d3.geoMercator().fitExtent([[4,26],[w-4,h-Math.max(58,capMax)]],{type:"MultiPoint",coordinates:[[8.7,47.3],[15.5,47.3],[15.5,51.25],[8.7,51.25]]});
   proj.clipExtent([[-2,-2],[w+2,h+2]]);
   const path=d3.geoPath(proj),P=pl=>proj([PL[pl][1],PL[pl][2]]);
   svg.append("rect").attr("class","sea").attr("width",w).attr("height",h);
@@ -1014,8 +1014,12 @@ function buildTree(){
   });
   return t;
 }
+/* Höhe der höchsten Textbox: Die Gesamtkarte hält diesen Streifen unten frei, damit die Box keine Orte verdeckt */
+let capMax=58;
+function measureCap(){const k=$("capK"),x=$("capT"),k0=k.textContent,x0=x.textContent;let m=0;k.textContent="7× Urgroßeltern · geboren ca. 1700–1740";
+  [...STEPTXT,ENDTXT].forEach(s=>{x.textContent=s;m=Math.max(m,$("cap").offsetHeight)});k.textContent=k0;x.textContent=x0;capMax=m+18}
 function build(){
-  views=["main","dresden","stift","naab"].map(buildView);tree=buildTree();listStep=-1;
+  measureCap();views=["main","dresden","stift","naab"].map(buildView);tree=buildTree();listStep=-1;
 }
 
 /* ---------- Zustand zeichnen ---------- */
