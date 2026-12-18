@@ -37,7 +37,7 @@ h1 span{background:linear-gradient(100deg,var(--blue),var(--teal));-webkit-backg
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;position:relative;min-height:0;min-width:0}
 #left{grid-area:left;display:flex;flex-direction:column}
 #treeBox{flex:none;border-bottom:1px solid var(--line);position:relative}
-#treeBig{height:26px;padding:0 9px;border:1px solid var(--line);border-radius:9px;background:#13213be6;font-size:12px;font-weight:600;color:var(--muted);z-index:2}
+#treeBig{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;height:26px;padding:0 9px;border:1px solid var(--line);border-radius:9px;background:#13213be6;font-size:12px;font-weight:600;color:var(--muted);z-index:2}
 #treeBig:hover{border-color:var(--blue);color:var(--text)}
 #bigBox{position:fixed;inset:0;z-index:12;background:#0b1220;display:flex;flex-direction:column}
 #bigBox[hidden]{display:none}
@@ -231,7 +231,7 @@ select.btn{padding:0 8px}
   </header>
 
   <section id="left" class="panel" aria-label="Ahnenbaum">
-    <div id="treeBox" data-v="tl"><div id="treeHead"><div id="viewSw" role="group" aria-label="Ansicht links"><button type="button" data-v="tl" aria-pressed="true">Zeitleiste</button><button type="button" data-v="tree" aria-pressed="false">Baum</button></div><button id="treeBig" type="button" aria-label="Stammbaum groß mit Namen anzeigen">⤢ Groß</button></div><svg id="tl" role="img" aria-label="Zeitleiste: Lebenszeiten der Vorfahren in vier Linien, mit historischen Ereignissen"></svg><div id="tlNote">Balken = Lebenszeit · hell und gestrichelt = Jahre geschätzt oder unsicher · je Großelternteil der Weg zum ältesten bekannten Vorfahren</div><svg id="tree" role="img" aria-label="Ahnenbaum, älteste Generation oben"></svg></div>
+    <div id="treeBox" data-v="tl"><div id="treeHead"><div id="viewSw" role="group" aria-label="Ansicht links"><button type="button" data-v="tl" aria-pressed="true">Zeitleiste</button><button type="button" data-v="tree" aria-pressed="false">Baum</button></div><button id="treeBig" type="button" title="Ganzen Stammbaum mit allen Namen öffnen" aria-label="Ganzen Stammbaum mit allen Namen öffnen"><svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><path d="M2.5 2.5 5 7.5 7.5 2.5M12.5 2.5 15 7.5 17.5 2.5M5 7.5 10 12 15 7.5" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" opacity=".7"/><circle cx="2.5" cy="2.5" r="1.9" fill="#ffb454"/><circle cx="7.5" cy="2.5" r="1.9" fill="#33e0c0"/><circle cx="12.5" cy="2.5" r="1.9" fill="#4da3ff"/><circle cx="17.5" cy="2.5" r="1.9" fill="#c58cff"/><circle cx="5" cy="7.5" r="1.7" fill="currentColor"/><circle cx="15" cy="7.5" r="1.7" fill="currentColor"/><circle cx="10" cy="12" r="1.9" fill="#ff7a90"/></svg><span id="treeBigT">Alle Vorfahren</span></button></div><svg id="tl" role="img" aria-label="Zeitleiste: Lebenszeiten der Vorfahren in vier Linien, mit historischen Ereignissen"></svg><div id="tlNote">Balken = Lebenszeit · hell und gestrichelt = Jahre geschätzt oder unsicher · je Großelternteil der Weg zum ältesten bekannten Vorfahren</div><svg id="tree" role="img" aria-label="Ahnenbaum, älteste Generation oben"></svg></div>
     <div id="list"></div>
     <div id="card" hidden></div>
   </section>
@@ -289,7 +289,7 @@ select.btn{padding:0 8px}
 
 <div id="bigBox" hidden role="dialog" aria-modal="true" aria-labelledby="bigTitle">
   <div id="bigHead">
-    <h2 id="bigTitle">Stammbaum</h2>
+    <h2 id="bigTitle">Der ganze Stammbaum</h2>
     <div id="bigLegend"></div>
     <button class="btn" id="bigOut" type="button" aria-label="Verkleinern">−</button>
     <button class="btn" id="bigIn" type="button" aria-label="Vergrößern">+</button>
@@ -845,7 +845,7 @@ SC.forEach(s=>{if(s.ch==="mark2")return;PAR[s.ch]=s.par;SCOF[s.ch]=s;s.par.forEa
 const DEPTH={mark:0};(function walk(id){(PAR[id]||[]).forEach(p=>{DEPTH[p]=DEPTH[id]+1;walk(p)})})("mark");
 const IDS=Object.keys(DEPTH),MAXD=Math.max(...IDS.map(i=>DEPTH[i])),UIDS=IDS.filter(i=>!PERS[i].dup); // UIDS: jede Person einmal
 const TWIN={};IDS.forEach(i=>{const o=PERS[i].dup;if(o){TWIN[i]=o;TWIN[o]=i}}); // Ahnenschwund: dieselbe Person an zwei Stellen im Baum
-document.getElementById("cntP").textContent=UIDS.length-1;document.getElementById("cntG").textContent=MAXD+1;document.getElementById("cntH").textContent="Statistik: "+(UIDS.length-1)+" Vorfahren · "+(MAXD+1)+" Generationen"; // gezählt, nicht hinterlegt
+document.getElementById("cntP").textContent=UIDS.length-1;document.getElementById("cntG").textContent=MAXD+1;document.getElementById("treeBigT").textContent="Alle "+(UIDS.length-1)+" Vorfahren";document.getElementById("cntH").textContent="Statistik: "+(UIDS.length-1)+" Vorfahren · "+(MAXD+1)+" Generationen"; // gezählt, nicht hinterlegt
 const NS=11,stepOf=d=>Math.max(0,10-d);
 const relName=d=>d===0?"Ich":d===1?"Eltern":d===2?"Großeltern":d===3?"Urgroßeltern":d===4?"Ururgroßeltern":(d-2)+"× Urgroßeltern";
 const STEPSHORT=["Älteste","7×","6×","5×","4×","3×","Urur","Urgroß","Groß","Eltern","Ich"];
