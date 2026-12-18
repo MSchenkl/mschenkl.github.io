@@ -37,7 +37,7 @@ h1 span{background:linear-gradient(100deg,var(--blue),var(--teal));-webkit-backg
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;position:relative;min-height:0;min-width:0}
 #left{grid-area:left;display:flex;flex-direction:column}
 #treeBox{flex:none;border-bottom:1px solid var(--line);position:relative}
-#treeBig{position:absolute;right:8px;top:6px;height:26px;padding:0 9px;border:1px solid var(--line);border-radius:9px;background:#13213be6;font-size:12px;font-weight:600;color:var(--muted);z-index:2}
+#treeBig{height:26px;padding:0 9px;border:1px solid var(--line);border-radius:9px;background:#13213be6;font-size:12px;font-weight:600;color:var(--muted);z-index:2}
 #treeBig:hover{border-color:var(--blue);color:var(--text)}
 #bigBox{position:fixed;inset:0;z-index:12;background:#0b1220;display:flex;flex-direction:column}
 #bigBox[hidden]{display:none}
@@ -61,6 +61,18 @@ h1 span{background:linear-gradient(100deg,var(--blue),var(--teal));-webkit-backg
 #bigCard .m{font-size:12.5px;color:var(--muted);line-height:1.45}
 #bigCard p{font-size:13px;line-height:1.5;color:#cfdbee;margin-top:6px}
 @media(max-width:900px){#bigLegend{display:none}#bigHead{flex-wrap:nowrap;gap:6px;padding:8px 10px}#bigHead h2{flex:1;font-size:16px}#bigHead .btn{padding:0 9px}#treeBig{height:22px;font-size:11px;padding:0 7px;top:3px;right:5px}}
+#treeHead{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px 2px}
+#viewSw{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+#viewSw button{height:24px;padding:0 10px;font-size:12px;font-weight:600;color:var(--muted)}
+#viewSw button[aria-pressed="true"]{background:#22365c;color:var(--text)}
+#treeBox[data-v="tl"] #tree,#treeBox[data-v="tree"] #tl,#treeBox[data-v="tree"] #tlNote{display:none}
+#tl{display:block}
+#tl .nm{fill:#dbe6f7}
+#tl .lh{font-weight:700;letter-spacing:.08em}
+#tl .ax,#tl .ev{fill:#7f93b4}
+#tl .hit{cursor:pointer;fill:transparent}
+#tlNote{font-size:10.5px;line-height:1.35;color:var(--muted);padding:0 10px 6px}
+@media(max-width:900px){#tlNote{display:none}#treeHead{padding:3px 5px 0}#viewSw button{height:20px;font-size:11px;padding:0 7px}}
 #tree .rowlbl{font-size:10.5px;font-weight:500;fill:#7f93b4}
 #tree .rowlbl.on{fill:#fff;font-weight:700}
 #tree .band{fill:#1a2c50}
@@ -219,7 +231,7 @@ select.btn{padding:0 8px}
   </header>
 
   <section id="left" class="panel" aria-label="Ahnenbaum">
-    <div id="treeBox"><button id="treeBig" type="button" aria-label="Stammbaum groß mit Namen anzeigen">⤢ Groß</button><svg id="tree" role="img" aria-label="Ahnenbaum, älteste Generation oben"></svg></div>
+    <div id="treeBox" data-v="tl"><div id="treeHead"><div id="viewSw" role="group" aria-label="Ansicht links"><button type="button" data-v="tl" aria-pressed="true">Zeitleiste</button><button type="button" data-v="tree" aria-pressed="false">Baum</button></div><button id="treeBig" type="button" aria-label="Stammbaum groß mit Namen anzeigen">⤢ Groß</button></div><svg id="tl" role="img" aria-label="Zeitleiste: Lebenszeiten der Vorfahren in vier Linien, mit historischen Ereignissen"></svg><div id="tlNote">Balken = Lebenszeit · hell und gestrichelt = Jahre geschätzt oder unsicher · je Großelternteil der Weg zum ältesten bekannten Vorfahren</div><svg id="tree" role="img" aria-label="Ahnenbaum, älteste Generation oben"></svg></div>
     <div id="list"></div>
     <div id="card" hidden></div>
   </section>
@@ -297,7 +309,7 @@ select.btn{padding:0 8px}
 <div id="intro">
   <div class="box">
     <h2>Wo kamen wir her?</h2>
-    <p>Links steht der Ahnenbaum, die älteste Generation oben, ich ganz unten. Rechts zeigt die Karte, wo jede Generation lebte. Die drei kleinen Karten sind Lupen für das Naab-Tal, das Stiftland und den Raum Dresden. Der Stammbaum zeigt <b id="cntP"></b> direkte Vorfahren in <span id="cntG"></span> Generationen.</p>
+    <p>Links steht die Zeitleiste: für jeden Großelternteil der Weg zurück zum ältesten bekannten Vorfahren, dahinter die großen Kriege. Über „Baum“ wechselt die Ansicht zum Ahnenbaum. Rechts zeigt die Karte, wo jede Generation lebte. Die drei kleinen Karten sind Lupen für das Naab-Tal, das Stiftland und den Raum Dresden. Der Stammbaum zeigt <b id="cntP"></b> direkte Vorfahren in <span id="cntG"></span> Generationen.</p>
     <p>Die Animation geht Generation für Generation vor, immer in derselben Reihenfolge: Naab-Tal, Sachsen, Stiftland, Böhmen. Ein Pfeil mit Jahreszahl heißt: Das Kind kam an einem anderen Ort zur Welt als seine Eltern lebten.</p>
     <button class="btn primary" id="go" type="button">▶ Animation starten</button>
     <small>Grundlage: Kirchenbücher, Urkunden und der Ancestry-Stammbaum (Stand 9.12.2026). Namentlich genannt sind nur verstorbene Vorfahren. Blassere Pfeile und gestrichelte Punkte sind unsicher oder nur aus der Familienüberlieferung bekannt. Ortspunkte liegen auf Gemeindeebene.</small>
@@ -852,7 +864,7 @@ const STEPTXT=[
  "In Landsberg am Lech geboren, heute in München."];
 const CENT=Math.floor((Math.min(...IDS.map(i=>{const m=/(?:\*|um )(\d{4})/.exec(PERS[i].r);return m?+m[1]:9999}))-1)/100)+1; // Jahrhundert des ältesten Geburtsjahrs
 const DUR=STEPTXT.map(x=>Math.max(8,3+x.split(/\s+/).length/3.2)); // Sekunden je Schritt bei Tempo 1: Lesezeit nach Textlänge
-const ENDTXT="Vom "+CENT+". Jahrhundert bis heute: vier Herkunftsräume, ein Ziel. Punkt im Baum oder Ort auf der Karte antippen für Einzelheiten.";
+const ENDTXT="Vom "+CENT+". Jahrhundert bis heute: vier Herkunftsräume, ein Ziel. Balken, Punkt im Baum oder Ort auf der Karte antippen für Einzelheiten.";
 IDS.forEach(id=>{const P=PERS[id];P.d=DEPTH[id];P.step=stepOf(P.d);
   P.line=P.d<=1?"M":(SCOF[id]?SCOF[id].br:SC.find(s=>s.par.includes(id)).br);
   const m=/(?:\*|um )(\d{4})/.exec(P.r);P.by=m?+m[1]:null});
@@ -990,7 +1002,7 @@ function buildView(key){
   return v;
 }
 function buildTree(){
-  const box=$("treeBox"),w=box.clientWidth,narrow=innerWidth<=900,rh=narrow?14:Math.max(24,Math.min(38,Math.floor((innerHeight-400)/(MAXD+1)))),top=narrow?4:8,h=top*2+(MAXD+1)*rh;
+  const box=$("treeBox"),w=box.clientWidth,narrow=innerWidth<=900,rh=narrow?14:Math.max(24,Math.min(38,Math.floor((innerHeight-432)/(MAXD+1)))),top=narrow?4:8,h=top*2+(MAXD+1)*rh;
   const svg=d3.select("#tree").attr("width",w).attr("height",h).attr("viewBox",`0 0 ${w} ${h}`);svg.selectAll("*").remove();
   const gut=50,x=id=>gut+(TX[id]+.5)*(w-gut-8)/leafN,y=d=>top+(MAXD-d)*rh+rh/2;
   const t={bands:[],lbls:[],links:[],nodes:[],x,y};
@@ -1014,12 +1026,62 @@ function buildTree(){
   });
   return t;
 }
+/* ---------- Zeitleiste: je Großelternteil der Weg zum ältesten bekannten Vorfahren ---------- */
+const EVENTS=[[1618,1648,"Dreißigjähriger Krieg"],[1756,1763,"Siebenjähriger Krieg"],[1803,1815,"Napoleonische Kriege"],[1914,1918,"Erster Weltkrieg"],[1939,1945,"Zweiter Weltkrieg"]];
+/* Geburts- und Sterbejahr aus der Datenzeile; soft = Angabe unsicher oder nur „vor/nach“ */
+const lifeYears=P=>{let b=null,d=null,soft=false;P.r.split(" · ").forEach(sg=>{const q=/wahrsch|vermutl|\?|etwa|unsicher| oder /.test(sg);let m;
+  if(m=/^(?:\*\s*(?:[\d.]+\.)?|um )(\d{4})/.exec(sg)){if(b===null){b=+m[1];soft=soft||q}}
+  else if(m=/^(?:†\s*(vor |nach |um )?(?:[\d.]+\.|[A-Za-zä]+ )?|begraben (?:[\d.]+\.|[A-Za-zä]+ )?)(\d{4})/.exec(sg)){if(d===null){d=+m[2];soft=soft||q||(!!m[1]&&m[1]!=="um ")}}});
+  return {b,d,soft}};
+const tlChain=g=>{const all=[];(function w(i){all.push(i);(PAR[i]||[]).forEach(w)})(g);
+  let best=g,bk=1e9;all.forEach(i=>{const y=lifeYears(PERS[i]),k=y.b!==null?y.b:y.d!==null?y.d-50:null;if(k!==null&&(k<bk||k===bk&&PERS[i].d>PERS[best].d)){bk=k;best=i}});
+  const ch=[];for(let i=best;i;i=CHILD[i]){ch.push(i);if(i===g)break}return ch};
+let tl=null;
+function buildTimeline(){
+  const box=$("treeBox"),w=box.clientWidth,narrow=innerWidth<=900,now=new Date().getFullYear();
+  const fs=narrow?7.5:9.5,rowH=narrow?10:innerHeight<800?15:17,barH=narrow?3:5,maxRows=narrow||innerHeight<800?3:4,evH=narrow?18:24,lhH=narrow?9:14,lanePad=narrow?2:6,axH=narrow?11:16;
+  const ctx=document.createElement("canvas").getContext("2d");ctx.font=fs+"px "+getComputedStyle(document.body).fontFamily;const tw=t=>ctx.measureText(t).width;
+  const gps=(PAR.mark||[]).flatMap(p=>PAR[p]||[]).sort((a,b)=>"SBDN".indexOf(PERS[a].line)-"SBDN".indexOf(PERS[b].line));
+  const lanes=gps.map(g=>({g,c:LINES[PERS[g].line].c,items:tlChain(g).map(id=>{const P=PERS[id],y=lifeYears(P);if(y.b===null&&y.d===null)return null;
+    const b=y.b!==null?y.b:y.d-50,d=Math.max(b+1,y.d!==null?y.d:Math.min(b+50,now));
+    return {id,P,b,d,soft:y.soft||y.b===null||y.d===null||!!P.u}}).filter(Boolean)}));
+  const Y0=Math.floor((Math.min(...lanes.flatMap(l=>l.items.map(o=>o.b)))-15)/10)*10,Y1=Math.ceil((now+1)/10)*10,padL=10,padR=10;
+  const fx=y=>padL+(y-Y0)*(w-padL-padR)/(Y1-Y0);
+  /* Zeilen packen: erst voller Name, dann Vor- und Nachname, sonst ohne Namen */
+  lanes.forEach(L=>{const ends=[],bends=[];L.items.forEach(o=>{const x0=fx(o.b),x1=fx(o.d),parts=o.P.n.split(" ");
+    const cands=[o.P.n];if(parts.length>2)cands.push(parts[0]+" "+parts[parts.length-1]);cands.push("");
+    let done=false;for(const nm of cands){const t=nm?tw(nm):0,tx=Math.min(x0,w-4-t),a=Math.min(x0,tx),e=Math.max(x1,tx+t)+5;
+      for(let r=0;r<maxRows;r++)if((ends[r]||-1e9)<=a){ends[r]=e;bends[r]=x1+3;Object.assign(o,{row:r,x0,x1,nm,tx});done=true;break}
+      if(done)break}
+    if(!done){let r=0;for(let k=1;k<maxRows;k++)if((bends[k]||-1e9)<(bends[r]||-1e9))r=k;ends[r]=Math.max(ends[r]||0,x1+5);bends[r]=x1+3;Object.assign(o,{row:r,x0,x1,nm:"",tx:x0})}});
+    L.rows=Math.max(1,ends.length)});
+  let yy=evH;lanes.forEach(L=>{L.y=yy;yy+=lhH+L.rows*rowH+lanePad});const bot=yy,h=bot+axH;
+  const svg=d3.select("#tl").attr("width",w).attr("height",h).attr("viewBox",`0 0 ${w} ${h}`);svg.selectAll("*").remove();
+  EVENTS.forEach((e,k)=>{svg.append("rect").attr("x",fx(e[0])).attr("y",evH-2).attr("width",Math.max(2,fx(e[1])-fx(e[0]))).attr("height",bot-evH+2).attr("fill","#fff").attr("opacity",.07);
+    svg.append("text").attr("class","ev").attr("font-size",narrow?7.5:8.5).attr("text-anchor","middle").attr("x",(fx(e[0])+fx(e[1]))/2).attr("y",k%2?evH-4:evH-(narrow?11:15)).text(e[2])});
+  for(let y=Math.ceil(Y0/50)*50;y<Y1;y+=50){svg.append("line").attr("x1",fx(y)).attr("x2",fx(y)).attr("y1",evH-2).attr("y2",bot+2).attr("stroke","#7f93b4").attr("stroke-opacity",.22);
+    if(!narrow||y%100===0)svg.append("text").attr("class","ax").attr("font-size",narrow?8:9).attr("text-anchor","middle").attr("x",fx(y)).attr("y",bot+axH-3).text(y)}
+  const step=svg.append("rect").attr("y",evH-2).attr("height",bot-evH+2).attr("fill","#fff").attr("fill-opacity",.08).attr("stroke","#fff").attr("stroke-opacity",.3).attr("stroke-width",.8).attr("opacity",0).attr("pointer-events","none").node();
+  const t={bars:[],step,fx};
+  lanes.forEach((L,k)=>{if(k)svg.append("line").attr("x1",padL).attr("x2",w-padR).attr("y1",L.y-1).attr("y2",L.y-1).attr("stroke","#7f93b4").attr("stroke-opacity",.3);
+    svg.append("text").attr("class","lh").attr("font-size",narrow?7:8.5).attr("fill",L.c).attr("x",padL).attr("y",L.y+lhH-4).text(("Vorfahren von "+PERS[L.g].n).toUpperCase());
+    L.items.forEach(o=>{const ry=L.y+lhH+o.row*rowH,by=ry+rowH-barH-2;
+      const txt=o.nm?svg.append("text").attr("class","nm").attr("font-size",fs).attr("x",o.tx).attr("y",by-2.5).attr("pointer-events","none").text(o.nm).node():null;
+      const rect=svg.append("rect").attr("x",o.x0).attr("y",by).attr("width",Math.max(2,o.x1-o.x0)).attr("height",barH).attr("rx",barH/2.5).attr("fill",L.c).attr("stroke",L.c).attr("pointer-events","none").node();
+      if(o.soft)rect.setAttribute("stroke-dasharray","2 1.6");
+      const xa=Math.min(o.x0,o.tx),xb=Math.max(o.x1,o.tx+(o.nm?tw(o.nm):0));
+      const hit=svg.append("rect").attr("class","hit").attr("x",xa).attr("y",ry).attr("width",xb-xa).attr("height",rowH).node();
+      d3.select(hit).append("title").text([o.P.n,relName(o.P.d),bigYears(o.P)].concat(o.soft?["Jahre geschätzt oder unsicher"]:[]).filter(Boolean).join(" · "));
+      hit.addEventListener("click",()=>showPerson(o.id));
+      t.bars.push({id:o.id,P:o.P,c:L.c,soft:o.soft,rect,txt})})});
+  return t;
+}
 /* Höhe der höchsten Textbox: Die Gesamtkarte hält diesen Streifen unten frei, damit die Box keine Orte verdeckt */
 let capMax=58;
 function measureCap(){const k=$("capK"),x=$("capT"),k0=k.textContent,x0=x.textContent;let m=0;k.textContent="7× Urgroßeltern · geboren ca. 1700–1740";
   [...STEPTXT,ENDTXT].forEach(s=>{x.textContent=s;m=Math.max(m,$("cap").offsetHeight)});k.textContent=k0;x.textContent=x0;capMax=m+18}
 function build(){
-  measureCap();views=["main","dresden","stift","naab"].map(buildView);tree=buildTree();listStep=-1;
+  measureCap();views=["main","dresden","stift","naab"].map(buildView);tree=buildTree();tl=buildTimeline();listStep=-1;
 }
 
 /* ---------- Zustand zeichnen ---------- */
@@ -1079,6 +1141,13 @@ function render(i){
     o.el.setAttribute("stroke",inSel?"#fff":LINES[PERS[o.p].line].c);
     o.el.setAttribute("stroke-width",inSel?1.8:cur?1.3:1);
     o.el.setAttribute("opacity",inSel?1:a*(fin?.6:cur?.95:.3))});
+  /* Zeitleiste */
+  {const S2=fin?null:STEPS[s];
+  if(S2&&S2.y0){const x=tl.fx(S2.y0)-2;tl.step.setAttribute("x",x);tl.step.setAttribute("width",Math.max(5,tl.fx(S2.y1)+2-x));tl.step.setAttribute("opacity",1)}else tl.step.setAttribute("opacity",0);
+  tl.bars.forEach(o=>{const a=app(o.P,s,f),on=a>.02,cur=!fin&&o.P.step===s,inSel=selSet.has(o.id)||!!(TWIN[o.id]&&selSet.has(TWIN[o.id]));
+    o.rect.setAttribute("fill-opacity",on?(o.soft?.4:.95)*(fin||cur||inSel?lerp(.3,1,a):.62):.08);
+    o.rect.setAttribute("stroke",inSel?"#fff":o.c);o.rect.setAttribute("stroke-width",inSel?1.5:.8);o.rect.setAttribute("stroke-opacity",inSel?1:on?.9:.4);
+    if(o.txt){o.txt.setAttribute("opacity",inSel?1:on?(fin||cur?lerp(.4,1,a):.62):.3)}})}
   /* Karten */
   const arrived=p=>p==="muenchen"&&legT(LEGS[LEGS.length-1],s,f)>.98;
   views.forEach(v=>{
@@ -1295,6 +1364,7 @@ $("cntH").onclick=openStats;
 $("statClose").onclick=()=>{$("statBox").hidden=true;$("cntH").focus()};
 $("statBox").onclick=e=>{if(e.target===$("statBox"))$("statBox").hidden=true};
 
+document.querySelectorAll("#viewSw button").forEach(b=>{b.onclick=()=>{$("treeBox").dataset.v=b.dataset.v;document.querySelectorAll("#viewSw button").forEach(x=>x.setAttribute("aria-pressed",x===b))}});
 $("treeBig").onclick=openBig;$("bigClose").onclick=closeBig;$("bigFit").onclick=()=>big&&big.fit();$("bigIn").onclick=()=>big&&big.by(1.3);$("bigOut").onclick=()=>big&&big.by(1/1.3);
 $("bigLegend").innerHTML=ORDER.filter(l=>l!=="M").map(l=>`<span><i style="background:${LINES[l].c}"></i>${LINES[l].n}</span>`).join("")+`<span>gestrichelt: unsicher oder Ort angenommen, Grund beim Antippen</span>`;
 $("namesBtn").onclick=()=>$("list").classList.toggle("open");
