@@ -8,6 +8,7 @@
 <meta name="description" content="Ahnenbaum und Karte: Von wo aus die Vorfahren von Mark Schenkl nach München kamen, von den ältesten bekannten Ahnen im 16. Jahrhundert bis heute.">
 <meta name="theme-color" content="#0b1220">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script>addEventListener("error",e=>{const t=e.target;if(t&&t.tagName==="SCRIPT"){const f=document.getElementById("fail");if(f)f.hidden=false}},true)</script>
 <style>
 :root{
   color-scheme:dark;
@@ -60,7 +61,7 @@ h1 span{background:linear-gradient(100deg,var(--blue),var(--teal));-webkit-backg
 #bigCard strong{display:block;font-size:17px;font-weight:750;line-height:1.25;margin:2px 26px 2px 0}
 #bigCard .m{font-size:12.5px;color:var(--muted);line-height:1.45}
 #bigCard p{font-size:13px;line-height:1.5;color:#cfdbee;margin-top:6px}
-@media(max-width:900px){#bigLegend{display:none}#bigHead{flex-wrap:nowrap;gap:6px;padding:8px 10px}#bigHead h2{flex:1;font-size:16px}#bigHead .btn{padding:0 9px}#treeBig{height:22px;font-size:11px;padding:0 7px;top:3px;right:5px}}
+@media(max-width:900px){#bigLegend{display:none}#bigHead{flex-wrap:nowrap;gap:6px;padding:8px 10px}#bigHead h2{flex:1;font-size:16px}#bigHead .btn{padding:0 9px}#treeBig{height:28px;font-size:12px;padding:0 8px}}
 #treeHead{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px 2px}
 #viewSw{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
 #viewSw button{height:24px;padding:0 10px;font-size:12px;font-weight:600;color:var(--muted)}
@@ -72,7 +73,15 @@ h1 span{background:linear-gradient(100deg,var(--blue),var(--teal));-webkit-backg
 #tl .ax,#tl .ev{fill:#7f93b4}
 #tl .hit{cursor:pointer;fill:transparent}
 #tlNote{font-size:10.5px;line-height:1.35;color:var(--muted);padding:0 10px 6px}
-@media(max-width:900px){#tlNote{display:none}#treeHead{padding:3px 5px 0}#viewSw button{height:20px;font-size:11px;padding:0 7px}}
+@media(max-width:900px){#tlNote{display:none}#treeHead{padding:3px 5px 0}#viewSw button{height:28px;font-size:12px;padding:0 9px}}
+.failmsg{position:fixed;left:50%;top:38%;transform:translateX(-50%);z-index:99;max-width:min(520px,90vw);padding:18px 20px;background:#13213b;border:1px solid var(--line);border-radius:14px;font-size:16px;line-height:1.5;text-align:center}
+.failmsg[hidden]{display:none}
+#tlWrap{overflow-x:auto;overflow-y:hidden;scrollbar-width:thin}
+#treeBox[data-v="tree"] #tlWrap{display:none}
+svg [role="button"]:focus-visible{outline:2px solid var(--teal);outline-offset:1px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+/* Vergrößern und sehr niedrige Fenster: Seite darf scrollen statt Inhalt abzuschneiden */
+@media (min-width:901px) and (max-height:599px){body{overflow:auto}#app{position:relative;inset:auto;height:600px}}
 #tree .rowlbl{font-size:10.5px;font-weight:500;fill:#7f93b4}
 #tree .rowlbl.on{fill:#fff;font-weight:700}
 #tree .band{fill:#1a2c50}
@@ -142,7 +151,7 @@ h1 span{background:linear-gradient(100deg,var(--blue),var(--teal));-webkit-backg
 #bar .grow{flex:1;min-width:0}
 #slider{flex:1;accent-color:var(--teal);height:26px;min-width:60px}
 #steps{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:2px;flex:1;margin-top:2px}
-#steps button{font-size:10.5px;font-weight:600;color:var(--muted);padding:3px 2px;border-radius:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#steps button{font-size:10.5px;font-weight:600;color:var(--muted);padding:3px 2px;min-height:24px;border-radius:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #steps button.on{color:#fff;background:#1a2c50}
 select.btn{padding:0 8px}
 #namesBtn{display:none}
@@ -151,9 +160,9 @@ select.btn{padding:0 8px}
 #intro h2{font-size:24px;font-weight:800;margin-bottom:10px}
 #intro p{color:#cfdbee;line-height:1.55;font-size:15px;margin-bottom:10px}
 #intro small{color:var(--muted);display:block;margin-top:12px;line-height:1.5}
-#nameBtn{font-size:12px;color:var(--muted);text-decoration:underline;text-decoration-color:#4a5d80;text-underline-offset:3px;margin-top:3px;display:inline-block}
+#nameBtn{min-height:24px;font-size:12px;color:var(--muted);text-decoration:underline;text-decoration-color:#4a5d80;text-underline-offset:3px;margin-top:3px;display:inline-block}
 #nameBtn:hover{color:var(--text)}
-#cntH{font-size:12px;color:var(--muted);margin-left:10px;white-space:nowrap;text-decoration:underline;text-decoration-color:#4a5d80;text-underline-offset:3px}
+#cntH{min-height:24px;font-size:12px;color:var(--muted);margin-left:10px;white-space:nowrap;text-decoration:underline;text-decoration-color:#4a5d80;text-underline-offset:3px}
 #cntH:hover{color:var(--text)}
 #statBox{position:fixed;inset:0;display:grid;place-items:center;z-index:10;background:#0b1220c8;backdrop-filter:blur(3px)}
 #statBox[hidden]{display:none}
@@ -199,7 +208,11 @@ select.btn{padding:0 8px}
 #nameBox .x{position:absolute;right:10px;top:8px;width:34px;height:34px;font-size:20px;color:var(--muted)}
 #nameBox small{display:block;color:var(--muted);font-size:12px;line-height:1.5;margin-top:14px}
 @media (max-width:900px){
-  #app{grid-template-columns:1fr;grid-template-rows:auto auto minmax(0,1fr) 150px auto;grid-template-areas:"head" "left" "map" "lupes" "bar";gap:8px;padding:8px 8px 8px}
+  /* Handy: Seite scrollt senkrecht, damit die Karte genug Platz hat; die Bedienleiste bleibt unten stehen */
+  html,body{height:auto}body{overflow:visible}
+  #now{min-width:115px}#now b{font-size:16px}#cntH{margin-left:0}
+  #bar{position:sticky;bottom:0;z-index:6;background:var(--bg);margin:0 -8px -8px;padding:6px 8px 8px;box-shadow:0 -6px 12px var(--bg)}
+  #app{position:relative;inset:auto;min-height:100vh;min-height:100dvh;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(300px,1fr) 150px auto;grid-template-areas:"head" "left" "map" "lupes" "bar";gap:8px;padding:8px 8px 8px}
   #lupes{grid-template-rows:1fr;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
   #list{display:none;position:fixed;left:8px;right:8px;bottom:96px;max-height:46vh;background:#13213bfa;border:1px solid var(--line);border-radius:14px;z-index:7;box-shadow:0 8px 28px #000a}
   #list.open{display:block}
@@ -212,7 +225,7 @@ select.btn{padding:0 8px}
   #statBox .box{padding:18px 14px}
   #cap{bottom:8px;width:calc(100% - 16px);padding:7px 10px 9px 9px}#capT{font-size:12.5px;line-height:1.38}#capK{display:none}
   .lupe h3{font-size:9.5px;left:6px;top:5px}.lupe h3 small{display:none}
-  #steps button{font-size:9px}
+  #steps button{font-size:10px}
   #bar .row{flex-wrap:wrap;gap:8px}
   #bar .grow{order:-1;flex:0 0 100%}
   .btn.primary{flex:1}
@@ -220,6 +233,8 @@ select.btn{padding:0 8px}
 </style>
 </head>
 <body>
+<noscript><p class="failmsg">Diese Seite zeigt Karte, Zeitleiste und Stammbaum mit JavaScript. Bitte JavaScript einschalten und die Seite neu laden.</p></noscript>
+<p id="fail" class="failmsg" hidden>Die Seite konnte nicht vollständig geladen werden. Bitte neu laden.</p>
 <div id="app">
   <header id="head">
     <div class="brand">
@@ -231,13 +246,13 @@ select.btn{padding:0 8px}
   </header>
 
   <section id="left" class="panel" aria-label="Ahnenbaum">
-    <div id="treeBox" data-v="tl"><div id="treeHead"><div id="viewSw" role="group" aria-label="Ansicht links"><button type="button" data-v="tl" aria-pressed="true">Zeitleiste</button><button type="button" data-v="tree" aria-pressed="false">Baum</button></div><button id="treeBig" type="button" title="Ganzen Stammbaum mit allen Namen öffnen" aria-label="Ganzen Stammbaum mit allen Namen öffnen"><svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><path d="M2.5 2.5 5 7.5 7.5 2.5M12.5 2.5 15 7.5 17.5 2.5M5 7.5 10 12 15 7.5" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" opacity=".7"/><circle cx="2.5" cy="2.5" r="1.9" fill="#ffb454"/><circle cx="7.5" cy="2.5" r="1.9" fill="#33e0c0"/><circle cx="12.5" cy="2.5" r="1.9" fill="#4da3ff"/><circle cx="17.5" cy="2.5" r="1.9" fill="#c58cff"/><circle cx="5" cy="7.5" r="1.7" fill="currentColor"/><circle cx="15" cy="7.5" r="1.7" fill="currentColor"/><circle cx="10" cy="12" r="1.9" fill="#ff7a90"/></svg><span id="treeBigT">Alle Vorfahren</span></button></div><svg id="tl" role="img" aria-label="Zeitleiste: Lebenszeiten der Vorfahren in vier Linien, mit historischen Ereignissen"></svg><div id="tlNote">Balken = Lebenszeit · hell und gestrichelt = Jahre geschätzt oder unsicher · je Großelternteil der Weg zum ältesten bekannten Vorfahren</div><svg id="tree" role="img" aria-label="Ahnenbaum, älteste Generation oben"></svg></div>
+    <div id="treeBox" data-v="tl"><div id="treeHead"><div id="viewSw" role="group" aria-label="Ansicht links"><button type="button" data-v="tl" aria-pressed="true">Zeitleiste</button><button type="button" data-v="tree" aria-pressed="false">Baum</button></div><button id="treeBig" type="button" title="Ganzen Stammbaum mit allen Namen öffnen" aria-label="Ganzen Stammbaum mit allen Namen öffnen"><svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><path d="M2.5 2.5 5 7.5 7.5 2.5M12.5 2.5 15 7.5 17.5 2.5M5 7.5 10 12 15 7.5" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" opacity=".7"/><circle cx="2.5" cy="2.5" r="1.9" fill="#ffb454"/><circle cx="7.5" cy="2.5" r="1.9" fill="#33e0c0"/><circle cx="12.5" cy="2.5" r="1.9" fill="#4da3ff"/><circle cx="17.5" cy="2.5" r="1.9" fill="#c58cff"/><circle cx="5" cy="7.5" r="1.7" fill="currentColor"/><circle cx="15" cy="7.5" r="1.7" fill="currentColor"/><circle cx="10" cy="12" r="1.9" fill="#ff7a90"/></svg><span id="treeBigT">Alle Vorfahren</span></button></div><div id="tlWrap"><svg id="tl" role="group" aria-label="Zeitleiste: Lebenszeiten der Vorfahren in vier Linien, mit historischen Ereignissen"></svg></div><div id="tlNote">Balken = Lebenszeit · hell und gestrichelt = Jahre geschätzt oder unsicher · je Großelternteil der Weg zum ältesten bekannten Vorfahren</div><svg id="tree" role="group" aria-label="Ahnenbaum, älteste Generation oben"></svg></div>
     <div id="list"></div>
-    <div id="card" hidden></div>
+    <div id="card" hidden aria-live="polite"></div>
   </section>
 
   <section id="mapcol" class="panel view" aria-label="Gesamtkarte">
-    <div id="v_main" style="position:absolute;inset:0"><svg role="img" aria-label="Karte von Süddeutschland, Sachsen, Böhmen und Salzburg"></svg></div>
+    <div id="v_main" style="position:absolute;inset:0"><svg role="group" aria-label="Karte von Süddeutschland, Sachsen, Böhmen und Salzburg"></svg></div>
     <div id="legend"></div>
     <div id="cap"><b id="capK"></b><span id="capT"></span><i id="capP"></i></div>
   </section>
@@ -838,6 +853,9 @@ const $=id=>document.getElementById(id);
 const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
 const lerp=(a,b,t)=>a+(b-a)*t;
 const sm=(f,a,b)=>f<=a?0:f>=b?1:ease((f-a)/(b-a));
+/* SVG-Element wie einen Knopf bedienbar machen: Tab, Enter, Leertaste */
+const kb=(el,label,fn)=>{el.setAttribute("tabindex","0");el.setAttribute("role","button");el.setAttribute("aria-label",label);el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();e.stopPropagation();fn()}})};
+const RM=matchMedia("(prefers-reduced-motion:reduce)");
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const ORDER=["N","D","S","B","M"];
 const PAR={},CHILD={},SCOF={};
@@ -958,7 +976,7 @@ function buildView(key){
     const c=LINES[PLLINE[pl]].c,small=!R&&REGOF[pl];
     const halo=gD.append("circle").attr("cx",p[0]).attr("cy",p[1]).attr("fill","none").attr("stroke",c).attr("stroke-width",1.5).attr("opacity",0).node();
     const dot=gD.append("circle").attr("class","dot").attr("cx",p[0]).attr("cy",p[1]).attr("stroke","#0b1220").attr("stroke-width",.8).node();
-    dot.addEventListener("click",()=>showPlace(pl));
+    dot.addEventListener("click",()=>showPlace(pl));if(!small)kb(dot,"Ort "+PL[pl][0],()=>showPlace(pl));
     d3.select(dot).append("title").text(PL[pl][0]);
     v.dots.push({pl,p,c,small,halo,dot,lab:null});
     const rm=Math.max(5,2.6+1.5*Math.sqrt(AT[pl].length+1)); // größter Radius, den der Punkt erreicht
@@ -1020,7 +1038,7 @@ function buildTree(){
     const el=gN.append("circle").attr("cx",x(id)).attr("cy",y(P.d)).attr("stroke",c).node();
     if(P.u||P.assumed)el.setAttribute("stroke-dasharray","1.6 1.4");
     d3.select(el).append("title").text([P.n,relName(P.d)].concat(whyKinds(P),TWIN[id]?["steht zweimal im Baum"]:[]).join(" · "));
-    el.addEventListener("click",()=>showPerson(id));
+    el.addEventListener("click",()=>showPerson(id));kb(el,P.n+", "+relName(P.d),()=>showPerson(id));
     const ring=TWIN[id]?gN.insert("circle","circle").attr("cx",x(id)).attr("cy",y(P.d)).attr("r",6.4).attr("fill","none").attr("stroke","#fff").attr("stroke-width",1.1).attr("pointer-events","none").node():null; // weißer Ring: doppelt vorkommender Vorfahr
     t.nodes.push({id,P,c,el,ring});
   });
@@ -1038,8 +1056,8 @@ const tlChain=g=>{const all=[];(function w(i){all.push(i);(PAR[i]||[]).forEach(w
   const ch=[];for(let i=best;i;i=CHILD[i]){ch.push(i);if(i===g)break}return ch};
 let tl=null;
 function buildTimeline(){
-  const box=$("treeBox"),w=box.clientWidth,narrow=innerWidth<=900,now=new Date().getFullYear();
-  const fs=narrow?7.5:9.5,rowH=narrow?10:innerHeight<800?15:17,barH=narrow?3:5,maxRows=narrow||innerHeight<800?3:4,evH=narrow?18:24,lhH=narrow?9:14,lanePad=narrow?2:6,axH=narrow?11:16;
+  const box=$("treeBox"),wrap=$("tlWrap"),vw=box.clientWidth,narrow=innerWidth<=900,w=narrow?Math.max(vw,900):vw,now=new Date().getFullYear();
+  const fs=narrow?9.5:9.5,rowH=narrow?11:innerHeight<800?15:17,barH=narrow?3:5,maxRows=narrow||innerHeight<800?3:4,evH=narrow?20:24,lhH=narrow?12:14,lanePad=narrow?2:6,axH=narrow?12:16;
   const ctx=document.createElement("canvas").getContext("2d");ctx.font=fs+"px "+getComputedStyle(document.body).fontFamily;const tw=t=>ctx.measureText(t).width;
   const gps=(PAR.mark||[]).flatMap(p=>PAR[p]||[]).sort((a,b)=>"SBDN".indexOf(PERS[a].line)-"SBDN".indexOf(PERS[b].line));
   const lanes=gps.map(g=>({g,c:LINES[PERS[g].line].c,items:tlChain(g).map(id=>{const P=PERS[id],y=lifeYears(P);if(y.b===null&&y.d===null)return null;
@@ -1058,22 +1076,24 @@ function buildTimeline(){
   let yy=evH;lanes.forEach(L=>{L.y=yy;yy+=lhH+L.rows*rowH+lanePad});const bot=yy,h=bot+axH;
   const svg=d3.select("#tl").attr("width",w).attr("height",h).attr("viewBox",`0 0 ${w} ${h}`);svg.selectAll("*").remove();
   EVENTS.forEach((e,k)=>{svg.append("rect").attr("x",fx(e[0])).attr("y",evH-2).attr("width",Math.max(2,fx(e[1])-fx(e[0]))).attr("height",bot-evH+2).attr("fill","#fff").attr("opacity",.07);
-    svg.append("text").attr("class","ev").attr("font-size",narrow?7.5:8.5).attr("text-anchor","middle").attr("x",(fx(e[0])+fx(e[1]))/2).attr("y",k%2?evH-4:evH-(narrow?11:15)).text(e[2])});
+    svg.append("text").attr("class","ev").attr("font-size",narrow?9:8.5).attr("text-anchor","middle").attr("x",(fx(e[0])+fx(e[1]))/2).attr("y",k%2?evH-3:evH-(narrow?12:15)).text(e[2])});
   for(let y=Math.ceil(Y0/50)*50;y<Y1;y+=50){svg.append("line").attr("x1",fx(y)).attr("x2",fx(y)).attr("y1",evH-2).attr("y2",bot+2).attr("stroke","#7f93b4").attr("stroke-opacity",.22);
-    if(!narrow||y%100===0)svg.append("text").attr("class","ax").attr("font-size",narrow?8:9).attr("text-anchor","middle").attr("x",fx(y)).attr("y",bot+axH-3).text(y)}
+    svg.append("text").attr("class","ax").attr("font-size",narrow?9.5:9).attr("text-anchor","middle").attr("x",fx(y)).attr("y",bot+axH-3).text(y)}
   const step=svg.append("rect").attr("y",evH-2).attr("height",bot-evH+2).attr("fill","#fff").attr("fill-opacity",.08).attr("stroke","#fff").attr("stroke-opacity",.3).attr("stroke-width",.8).attr("opacity",0).attr("pointer-events","none").node();
-  const t={bars:[],step,fx};
+  const t={bars:[],heads:[],step,fx,wrap,vw,lastS:-2};
   lanes.forEach((L,k)=>{if(k)svg.append("line").attr("x1",padL).attr("x2",w-padR).attr("y1",L.y-1).attr("y2",L.y-1).attr("stroke","#7f93b4").attr("stroke-opacity",.3);
-    svg.append("text").attr("class","lh").attr("font-size",narrow?7:8.5).attr("fill",L.c).attr("x",padL).attr("y",L.y+lhH-4).text(("Vorfahren von "+PERS[L.g].n).toUpperCase());
+    t.heads.push(svg.append("text").attr("class","lh").attr("font-size",narrow?8:8.5).attr("fill",L.c).attr("x",padL).attr("y",L.y+lhH-(narrow?5:4)).text(("Vorfahren von "+PERS[L.g].n).toUpperCase()).node());
     L.items.forEach(o=>{const ry=L.y+lhH+o.row*rowH,by=ry+rowH-barH-2;
-      const txt=o.nm?svg.append("text").attr("class","nm").attr("font-size",fs).attr("x",o.tx).attr("y",by-2.5).attr("pointer-events","none").text(o.nm).node():null;
+      const txt=o.nm?svg.append("text").attr("class","nm").attr("font-size",fs).attr("x",o.tx).attr("y",by-(narrow?1.5:2.5)).attr("pointer-events","none").text(o.nm).node():null;
       const rect=svg.append("rect").attr("x",o.x0).attr("y",by).attr("width",Math.max(2,o.x1-o.x0)).attr("height",barH).attr("rx",barH/2.5).attr("fill",L.c).attr("stroke",L.c).attr("pointer-events","none").node();
       if(o.soft)rect.setAttribute("stroke-dasharray","2 1.6");
       const xa=Math.min(o.x0,o.tx),xb=Math.max(o.x1,o.tx+(o.nm?tw(o.nm):0));
-      const hit=svg.append("rect").attr("class","hit").attr("x",xa).attr("y",ry).attr("width",xb-xa).attr("height",rowH).node();
+      const hh=Math.max(rowH,24),hit=svg.append("rect").attr("class","hit").attr("x",xa).attr("y",ry-(hh-rowH)/2).attr("width",Math.max(24,xb-xa)).attr("height",hh).node();
       d3.select(hit).append("title").text([o.P.n,relName(o.P.d),bigYears(o.P)].concat(o.soft?["Jahre geschätzt oder unsicher"]:[]).filter(Boolean).join(" · "));
-      hit.addEventListener("click",()=>showPerson(o.id));
+      hit.addEventListener("click",()=>showPerson(o.id));kb(hit,o.P.n+", "+relName(o.P.d),()=>showPerson(o.id));
       t.bars.push({id:o.id,P:o.P,c:L.c,soft:o.soft,rect,txt})})});
+  /* am Handy wischbar: Bahn-Überschriften bleiben links stehen */
+  wrap.onscroll=()=>t.heads.forEach(e=>e.setAttribute("x",padL+wrap.scrollLeft));
   return t;
 }
 /* Höhe der höchsten Textbox: Die Gesamtkarte hält diesen Streifen unten frei, damit die Box keine Orte verdeckt */
@@ -1143,6 +1163,7 @@ function render(i){
     o.el.setAttribute("opacity",inSel?1:a*(fin?.6:cur?.95:.3))});
   /* Zeitleiste */
   {const S2=fin?null:STEPS[s];
+  if(tl.lastS!==s){tl.lastS=s;const W=tl.wrap;if(W.scrollWidth>W.clientWidth+2){const c=S2&&S2.y0?(tl.fx(S2.y0)+tl.fx(S2.y1))/2:W.scrollWidth;W.scrollLeft=Math.max(0,c-W.clientWidth/2);W.onscroll()}}
   if(S2&&S2.y0){const x=tl.fx(S2.y0)-2;tl.step.setAttribute("x",x);tl.step.setAttribute("width",Math.max(5,tl.fx(S2.y1)+2-x));tl.step.setAttribute("opacity",1)}else tl.step.setAttribute("opacity",0);
   tl.bars.forEach(o=>{const a=app(o.P,s,f),on=a>.02,cur=!fin&&o.P.step===s,inSel=selSet.has(o.id)||!!(TWIN[o.id]&&selSet.has(TWIN[o.id]));
     o.rect.setAttribute("fill-opacity",on?(o.soft?.4:.95)*(fin||cur||inSel?lerp(.3,1,a):.62):.08);
@@ -1218,7 +1239,7 @@ function buildBig(){
     const tx=g.append("text").attr("class","bn"+(P.u?" u":"")).attr("x",11).attr("y",4).text(P.n),yr=bigYears(P);
     if(yr)tx.append("tspan").attr("class","by").attr("dx",6).text(yr);
     g.append("title").text([P.n,relName(P.d)].concat(whyKinds(P),TWIN[id]?["steht zweimal im Baum"]:[]).join(" · "));
-    g.on("click",e=>{e.stopPropagation();bigSelect(id)});
+    g.on("click",e=>{e.stopPropagation();bigSelect(id)});kb(g.node(),P.n+", "+relName(P.d),()=>bigSelect(id));
     const tw=tx.node().getBBox().width;cw[P.d]=Math.max(cw[P.d],tw);
     nodes.push({id,P,g:g.node(),tw})});
   const hw=[];for(let d=0;d<=MAXD;d++){const h=gH.append("text").attr("class","bh").text(relName(d));hw[d]=h.node().getComputedTextLength();h.remove()}
@@ -1262,17 +1283,19 @@ function showPlace(pl){
 }
 
 /* ---------- Wiedergabe ---------- */
-let playing=false,last=0;
+let playing=false,last=0,rmT=0;
 function tick(ts){
   if(!playing)return;
   const dt=Math.min(.1,(ts-last)/1000);last=ts;
   let i=pos+dt*(+$("speed").value)/DUR[Math.min(NS-1,Math.floor(pos))];
+  if(RM.matches){const s0=Math.min(NS-1,Math.floor(pos));rmT+=dt*(+$("speed").value);if(rmT>=DUR[s0]){rmT=0;i=s0+1>=NS?NS:s0+1.97}else i=s0+.97}
   if(i>=NS){i=NS;playing=false;$("play").textContent="↻ Nochmal"}
   render(i);
   if(playing)requestAnimationFrame(tick);
 }
 function play(){
   if(pos>=NS)pos=0;
+  rmT=0;
   sel=null;$("card").hidden=true;
   playing=true;$("play").textContent="❚❚ Pause";last=performance.now();$("intro").style.display="none";requestAnimationFrame(tick);
 }
@@ -1368,7 +1391,10 @@ document.querySelectorAll("#viewSw button").forEach(b=>{b.onclick=()=>{$("treeBo
 $("treeBig").onclick=openBig;$("bigClose").onclick=closeBig;$("bigFit").onclick=()=>big&&big.fit();$("bigIn").onclick=()=>big&&big.by(1.3);$("bigOut").onclick=()=>big&&big.by(1/1.3);
 $("bigLegend").innerHTML=ORDER.filter(l=>l!=="M").map(l=>`<span><i style="background:${LINES[l].c}"></i>${LINES[l].n}</span>`).join("")+`<span>gestrichelt: unsicher oder Ort angenommen, Grund beim Antippen</span>`;
 $("namesBtn").onclick=()=>$("list").classList.toggle("open");
-addEventListener("keydown",e=>{if(!$("bigBox").hidden){if(e.key==="Escape"){if(big&&big.sel)bigSelect(null);else closeBig()}return}if(e.key===" "&&!/BUTTON|SELECT|INPUT/.test(e.target.tagName)){e.preventDefault();$("play").click()}if(e.key==="ArrowRight")$("next").click();if(e.key==="ArrowLeft")$("prev").click();if(e.key==="Escape"){if(!$("statBox").hidden)$("statBox").hidden=true;else if(!$("nameBox").hidden)$("nameBox").hidden=true;else closeCard()}});
+addEventListener("keydown",e=>{if(e.key==="Tab"){const d=["bigBox","statBox","nameBox"].map($).find(x=>!x.hidden)||($("intro").style.display!=="none"?$("intro"):null);
+  if(d){const f=[...d.querySelectorAll('button,a[href],select,input,[tabindex="0"]')].filter(x=>x.getClientRects().length);if(f.length){const i=f.indexOf(document.activeElement);
+    if(i<0||(e.shiftKey?i===0:i===f.length-1)){e.preventDefault();f[e.shiftKey?f.length-1:0].focus()}}}return}
+  if(!$("bigBox").hidden){if(e.key==="Escape"){if(big&&big.sel)bigSelect(null);else closeBig()}return}if(e.key===" "&&!/BUTTON|SELECT|INPUT/.test(e.target.tagName)){e.preventDefault();$("play").click()}if(e.key==="ArrowRight")$("next").click();if(e.key==="ArrowLeft")$("prev").click();if(e.key==="Escape"){if(!$("statBox").hidden)$("statBox").hidden=true;else if(!$("nameBox").hidden)$("nameBox").hidden=true;else closeCard()}});
 $("legend").innerHTML=ORDER.filter(l=>l!=="M").map(l=>`<span data-l="${l}"><i style="background:${LINES[l].c}"></i>${LINES[l].n}</span>`).join("");
 $("steps").innerHTML=STEPNAME.map((n,j)=>`<button type="button" title="${n}"><span class="l">${n}</span><span class="s">${STEPSHORT[j]}</span></button>`).join("");
 document.querySelectorAll("#steps button").forEach((b,j)=>{b.onclick=()=>go(j)});
@@ -1379,7 +1405,7 @@ if(window.ResizeObserver)new ResizeObserver(()=>{clearTimeout(rz);rz=setTimeout(
 try{
   world=window.WORLD;build();
   const q=new URLSearchParams(location.search);
-  if(q.has("t")){$("intro").style.display="none";render(+q.get("t"))}else render(NS);
+  if(q.has("t")){$("intro").style.display="none";render(+q.get("t"))}else{render(NS);$("go").focus({preventScroll:true})}
   if(q.has("statistik")||location.hash==="#statistik"){$("intro").style.display="none";openStats()}
   if(q.has("baum")){$("intro").style.display="none";openBig();if(q.get("baum")==="ganz")big.fit();else if(PERS[q.get("baum")])bigSelect(q.get("baum"))}
 }catch(err){$("cap").textContent="Karte konnte nicht geladen werden: "+err}
