@@ -55,6 +55,16 @@ h1 span{background:linear-gradient(100deg,var(--blue),var(--teal));-webkit-backg
 #bigTree .by{font-size:9.5px;fill:#7f93b3;pointer-events:none}
 #bigTree .bh{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;fill:var(--muted)}
 #bigTree circle.nd{cursor:pointer}
+#bigTree .bx{font-size:9.5px;font-weight:700;fill:#f5ff5a;pointer-events:none}
+.evl{color:#f5ff5a!important;font-size:12px!important}.evl b{font-weight:700}
+svg.life{display:block;width:100%;max-width:340px;height:auto;margin-top:8px}
+#bigEv{flex:none;display:flex;gap:6px;align-items:center;padding:6px 14px;border-bottom:1px solid var(--line);overflow-x:auto;font-size:12px;color:var(--muted);white-space:nowrap}
+#bigEv button{flex:none;height:26px;padding:0 10px;border:1px solid #f5ff5a66;border-radius:13px;color:#f5ff5a;font-size:12px;font-weight:600;white-space:nowrap}
+#bigEv button[aria-pressed="true"]{background:#f5ff5a;color:#0b1220}
+#bigTree .el{font-size:14px;font-weight:800;fill:#f5ff5a}
+#bigTree .eh rect{fill:#f5ff5a}#bigTree .eh path{fill:none;stroke:#f5ff5a;stroke-width:28;stroke-linecap:round}
+#bigTree .ea rect{fill:#f5ff5a}#bigTree .ea path{fill:none;stroke:#f5ff5a;stroke-width:16;stroke-linecap:round}
+#bigTree .bp{font-size:8.5px;font-weight:800;fill:#0b1220;pointer-events:none}
 #bigCard{position:absolute;left:12px;bottom:12px;width:min(420px,calc(100% - 24px));background:#13213bf8;border:1px solid var(--line);border-left:4px solid var(--c,#4da3ff);border-radius:12px;padding:12px 14px;box-shadow:0 8px 28px #000a;max-height:55%;overflow:auto}
 #bigCard .x{position:absolute;right:6px;top:4px;width:30px;height:30px;font-size:18px;color:var(--muted)}
 #bigCard small{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--c);font-weight:700}
@@ -311,6 +321,7 @@ select.btn{padding:0 8px}
     <button class="btn" id="bigFit" type="button">Ganz</button>
     <button class="btn" id="bigClose" type="button">× Schließen</button>
   </div>
+  <div id="bigEv" role="group" aria-label="Kriege im Baum hervorheben"></div>
   <div id="bigWrap"><svg id="bigTree" role="img" aria-label="Stammbaum quer: Ich links, älteste Vorfahren rechts"></svg><div id="bigCard" hidden></div></div>
 </div>
 <div id="statBox" hidden role="dialog" aria-modal="true" aria-labelledby="statTitle">
@@ -1045,12 +1056,27 @@ function buildTree(){
   return t;
 }
 /* ---------- Zeitleiste: je Großelternteil der Weg zum ältesten bekannten Vorfahren ---------- */
-const EVENTS=[[1618,1648,"Dreißigjähriger Krieg"],[1756,1763,"Siebenjähriger Krieg"],[1803,1815,"Napoleonische Kriege"],[1914,1918,"Erster Weltkrieg"],[1939,1945,"Zweiter Weltkrieg"]];
+const EVENTS=[[1618,1648,"Dreißigjähriger Krieg","30-jähr."],[1756,1763,"Siebenjähriger Krieg","7-jähr."],[1803,1815,"Napoleonische Kriege","Napoleon"],[1914,1918,"Erster Weltkrieg","1. WK"],[1939,1945,"Zweiter Weltkrieg","2. WK"]];
 /* Geburts- und Sterbejahr aus der Datenzeile; soft = Angabe unsicher oder nur „vor/nach“ */
-const lifeYears=P=>{let b=null,d=null,soft=false;P.r.split(" · ").forEach(sg=>{const q=/wahrsch|vermutl|\?|etwa|unsicher| oder /.test(sg);let m;
+const lifeYears=P=>{let b=null,d=null,dk="",soft=false;P.r.split(" · ").forEach(sg=>{const q=/wahrsch|vermutl|\?|etwa|unsicher| oder /.test(sg);let m;
   if(m=/^(?:\*\s*(?:[\d.]+\.)?|um )(\d{4})/.exec(sg)){if(b===null){b=+m[1];soft=soft||q}}
-  else if(m=/^(?:†\s*(vor |nach |um )?(?:[\d.]+\.|[A-Za-zä]+ )?|begraben (?:[\d.]+\.|[A-Za-zä]+ )?)(\d{4})/.exec(sg)){if(d===null){d=+m[2];soft=soft||q||(!!m[1]&&m[1]!=="um ")}}});
-  return {b,d,soft}};
+  else if(m=/^(?:†\s*(vor |nach |um )?(?:[\d.]+\.|[A-Za-zä]+ )?|begraben (?:[\d.]+\.|[A-Za-zä]+ )?)(\d{4})/.exec(sg)){if(d===null){d=+m[2];dk=(m[1]||"").trim();soft=soft||q||(!!m[1]&&m[1]!=="um ")}}});
+  return {b,d,dk,soft}};
+/* Zeitraum, in dem die Person sicher gelebt hat: ab Geburt (sonst 15 Jahre vor der Geburt des Kindes im Baum),
+   bis zum Tod (bei fehlendem oder nur „vor“-Sterbejahr: bis zur Geburt des Kindes). Daraus: welche Ereignisse sie sicher erlebt hat. */
+const livedSpan=id=>{const y=lifeYears(PERS[id]),ch=CHILD[id],cb=ch&&PERS[ch]?lifeYears(PERS[ch]).b:null;
+  const a=y.b!==null?y.b:cb!==null?cb-15:null,ends=[cb,y.d!==null&&y.dk!=="vor"?y.d:null].filter(v=>v!==null),z=ends.length?Math.max(...ends):null;
+  return a!==null&&z!==null&&z>=a?{a,z,b:y.b,dead:y.d!==null&&y.dk!=="vor"&&y.d>=z}:null};
+const eventsOf=id=>{const L=livedSpan(id);return L?EVENTS.filter(e=>e[0]<=L.z&&e[1]>=L.a).map(e=>({e,a0:L.b!==null?Math.max(0,e[0]-L.b):null,a1:L.b!==null?Math.min(e[1],L.z)-L.b:null})):[]};
+/* Lebenslinie für die Personenkarte: Balken von Geburt bis Tod, Kriege als gelbe Abschnitte mit Alter */
+const lifeSvg=(id,c)=>{const L=livedSpan(id),ev=eventsOf(id);if(!L||!ev.length||L.z-L.a<5)return "";
+  const W=300,x=y=>12+(Math.max(L.a,Math.min(L.z,y))-L.a)*(W-24)/(L.z-L.a);
+  let g=`<rect x="12" y="24" width="${W-24}" height="7" rx="3.5" fill="${c}" fill-opacity=".45"${L.b===null||!L.dead?` stroke="${c}" stroke-dasharray="2 2" stroke-width=".8"`:""}/>`;
+  ev.forEach(o=>{const x0=x(o.e[0]),x1=Math.max(x(o.e[1]),x0+3),m=Math.max(54,Math.min(W-54,(x0+x1)/2));
+    g+=`<rect x="${x0}" y="22" width="${x1-x0}" height="11" rx="2" fill="#f5ff5a"/><text x="${m}" y="16" text-anchor="middle" font-size="9.5" font-weight="700" fill="#f5ff5a">${esc(o.e[2])}</text>`+
+      (o.a1!==null?`<text x="${m}" y="45" text-anchor="middle" font-size="9" fill="#f5ff5a" fill-opacity=".85">${o.a0===o.a1?o.a1:o.a0+"–"+o.a1} J.</text>`:"")});
+  g+=`<text x="12" y="57" font-size="9" fill="#9db0cc">${L.b!==null?"*"+L.a:"lebte sicher ab "+L.a}</text><text x="${W-12}" y="57" text-anchor="end" font-size="9" fill="#9db0cc">${L.dead?"†"+L.z:"sicher bis "+L.z}</text>`;
+  return `<svg class="life" viewBox="0 0 ${W} 60" role="img" aria-label="Lebenslinie mit erlebten Kriegen">${g}</svg>`};
 const tlChain=g=>{const all=[];(function w(i){all.push(i);(PAR[i]||[]).forEach(w)})(g);
   let best=g,bk=1e9;all.forEach(i=>{const y=lifeYears(PERS[i]),k=y.b!==null?y.b:y.d!==null?y.d-50:null;if(k!==null&&(k<bk||k===bk&&PERS[i].d>PERS[best].d)){bk=k;best=i}});
   const ch=[];for(let i=best;i;i=CHILD[i]){ch.push(i);if(i===g)break}return ch};
@@ -1214,6 +1240,7 @@ function personHtml(id){
   {const o=TWIN[id];if(o)h+=`<p><b>Zweimal im Baum (weißer Ring):</b> ${esc(P.n)} ist wahrscheinlich auch über ${esc(PERS[CHILD[o]].n)} ein Vorfahr. Dann haben zwei seiner Nachkommen später geheiratet, ohne nahe verwandt zu sein. Belegt ist das nicht: Die Bücher nennen nur Namen und Dorf. Gezählt wird er einmal.</p>`}
   if(s)h+=`<p>${esc(s.txt)}</p>`;
   else if(CHILD[id]&&SCOF[CHILD[id]])h+=`<p>${esc(SCOF[CHILD[id]].txt)}</p>`; // ohne eigene Eltern im Baum: der Eintrag, der diese Person nennt
+  {const ev=eventsOf(id);if(ev.length)h+=lifeSvg(id,L.c)+`<p class="evl"><b>Erlebte:</b> ${ev.map(o=>esc(o.e[2])+" "+o.e[0]+"–"+o.e[1]+(o.a1!==null?" (mit "+(o.a0===o.a1?o.a1:o.a0+" bis "+o.a1)+" Jahren)":"")).join(" · ")}</p>`}
   h+=whyHtml(P);
   return h;
 }
@@ -1227,6 +1254,7 @@ const bigYears=P=>{const out=[];P.r.split(" · ").forEach(sg=>{const q=/wahrsch|
     if(m=/^\*\s*(?:[\d.]+\.)?(\d{4})/.exec(sg))out.push("*"+m[1]+q);else if(m=/^um (\d{4})/.exec(sg))out.push("um "+m[1]+q);
     else if(m=/^†\s*(vor |nach |um )?(?:[\d.]+\.)?(\d{4})/.exec(sg))out.push("†"+(m[1]?" "+m[1]:"")+m[2]+q);else if(m=/^begraben (?:[\d.]+\.|[A-Za-zä]+ )?(\d{4})/.exec(sg))out.push("begr. "+m[1]+q)});
   return out.join(" ")};
+let bigEvSel=-1;
 function buildBig(){
   const svg=d3.select("#bigTree");svg.on(".zoom",null).selectAll("*").remove();
   const rh=22,top=44,left=26,gap=46;
@@ -1240,7 +1268,15 @@ function buildBig(){
     if(yr)tx.append("tspan").attr("class","by").attr("dx",6).text(yr);
     g.append("title").text([P.n,relName(P.d)].concat(whyKinds(P),TWIN[id]?["steht zweimal im Baum"]:[]).join(" · "));
     g.on("click",e=>{e.stopPropagation();bigSelect(id)});kb(g.node(),P.n+", "+relName(P.d),()=>bigSelect(id));
-    const tw=tx.node().getBBox().width;cw[P.d]=Math.max(cw[P.d],tw);
+    let tw=tx.node().getBBox().width;
+    {const L=livedSpan(id),ev=eventsOf(id);if(L&&ev.length){const k=.7,x0=11+tw+9,lw=Math.max(8,(L.z-L.a)*k),gx=g.append("g").attr("pointer-events","none");
+      const bar=gx.append("rect").attr("x",x0).attr("y",-2.5).attr("width",lw).attr("height",5).attr("rx",2.5).attr("fill",c).attr("fill-opacity",.4);
+      if(L.b===null||!L.dead)bar.attr("stroke",c).attr("stroke-width",.7).attr("stroke-dasharray","1.5 1.5");
+      ev.forEach(o=>{const a=Math.max(L.a,o.e[0]),z=Math.min(L.z,o.e[1]);gx.append("rect").attr("x",x0+(a-L.a)*k).attr("y",-4.5).attr("width",Math.max(2.5,(z-a)*k)).attr("height",9).attr("rx",1.5).attr("fill","#f5ff5a")});
+      let px=x0+lw+6;ev.forEach(o=>{const t=gx.append("text").attr("class","bp").attr("y",3).text(o.e[3]),w=t.node().getComputedTextLength()+9;
+        gx.insert("rect","text").attr("x",px).attr("y",-6.5).attr("width",w).attr("height",13).attr("rx",6.5).attr("fill","#f5ff5a");t.attr("x",px+4.5);px+=w+3});
+      tw=px-3-11}}
+    cw[P.d]=Math.max(cw[P.d],tw);
     nodes.push({id,P,g:g.node(),tw})});
   const hw=[];for(let d=0;d<=MAXD;d++){const h=gH.append("text").attr("class","bh").text(relName(d));hw[d]=h.node().getComputedTextLength();h.remove()}
   const cx=[];let x=left;for(let d=0;d<=MAXD;d++){cx[d]=x;x+=Math.max(cw[d]+11,hw[d])+gap}
@@ -1249,6 +1285,26 @@ function buildBig(){
   const links=[];
   nodes.forEach(o=>{(PAR[o.id]||[]).forEach(p=>{const x0=X(o.id)+11+o.tw+5,y0=Y(o.id),x1=X(p)-7,y1=Y(p),xm=Math.max(x0+10,x1-gap+6),xc=(xm+x1)/2;
     links.push({p,ch:o.id,el:gL.append("path").attr("d",`M${x0},${y0} L${xm},${y0} C${xc},${y0} ${xc},${y1} ${x1},${y1}`).attr("fill","none").attr("stroke",LINES[PERS[p].line].c).attr("stroke-width",1.3).attr("opacity",.6).node()})})});
+  /* Je Krieg eine gemeinsame Fläche hinter allen, die ihn sicher erlebt haben; entlang der Abstammung verbunden */
+  const gA=root.insert("g","g").attr("pointer-events","none");
+  const gT=root.append("g").attr("pointer-events","none");
+  const evA=EVENTS.map(e=>{const set=new Set(nodes.filter(o=>eventsOf(o.id).some(q=>q.e===e)).map(o=>o.id)),g=gA.append("g").attr("class","ea");
+    nodes.forEach(o=>{if(set.has(o.id))g.append("rect").attr("x",X(o.id)-13).attr("y",Y(o.id)-rh/2).attr("width",o.tw+11+13+8).attr("height",rh).attr("rx",8)});
+    links.forEach(l=>{if(set.has(l.p)&&set.has(l.ch))g.append("path").attr("d",l.el.getAttribute("d"))});
+    /* zusammenhängende, blasse Fläche: je Generation ein Feld von der obersten bis zur untersten betroffenen Person, Felder miteinander verbunden */
+    const gh=gA.insert("g","g").attr("class","eh"),cols=[];
+    for(let d=0;d<=MAXD;d++){const ys=nodes.filter(o=>set.has(o.id)&&o.P.d===d).map(o=>Y(o.id));if(!ys.length)continue;
+      const c={x0:cx[d]-18,x1:d<MAXD?cx[d+1]-18:W,y0:Math.min(...ys)-rh/2-5,y1:Math.max(...ys)+rh/2+5};cols.push(c);
+      gh.append("rect").attr("x",c.x0).attr("y",c.y0).attr("width",c.x1-c.x0).attr("height",c.y1-c.y0).attr("rx",14)}
+    for(let i=1;i<cols.length;i++){const a=cols[i-1],b=cols[i],lo=Math.max(a.y0,b.y0),hi=Math.min(a.y1,b.y1);
+      if(b.x0-a.x1>1||hi-lo<28){const ya=Math.max(a.y0+14,Math.min(a.y1-14,(b.y0+b.y1)/2)),yb=Math.max(b.y0+14,Math.min(b.y1-14,ya));
+        const xa=a.x1-16,xb=b.x0+16,xm=(xa+xb)/2;gh.append("path").attr("d",`M${xa},${ya} C${xm},${ya} ${xm},${yb} ${xb},${yb}`)}}
+    {const t=cols.reduce((p,c)=>!p||c.y0<p.y0?c:p,null);if(t)gT.append("text").attr("class","el").attr("x",t.x0+12).attr("y",t.y0-8).attr("display","none").text(e[2]+" "+e[0]+"–"+e[1])}
+    return {e,set,g:g.node(),gh:gh.node(),n:new Set([...set].map(i=>PERS[i].dup||i)).size}});
+  const evShow=k=>{bigEvSel=k;evA.forEach((o,i)=>{o.g.setAttribute("opacity",k<0?.13:i===k?.26:0);o.gh.setAttribute("opacity",i===k?.14:0)});gT.selectAll("text").attr("display",(d,i)=>i===k?null:"none");document.querySelectorAll("#bigEv button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.i===k));
+    const S=k<0?null:evA[k].set;nodes.forEach(o=>o.g.setAttribute("opacity",!S||S.has(o.id)?1:.3));links.forEach(l=>l.el.setAttribute("opacity",!S?.6:S.has(l.p)&&S.has(l.ch)?.95:.18));$("bigCard").hidden=true};
+  $("bigEv").innerHTML="<span>Krieg hervorheben:</span>"+evA.map((o,i)=>`<button type="button" data-i="${i}" aria-pressed="false">${esc(o.e[2])} ${o.e[0]}–${o.e[1]} · ${o.n}</button>`).reverse().join(""); // wie der Baum: links das Jüngste
+  document.querySelectorAll("#bigEv button").forEach(b=>{const i=+b.dataset.i;b.onclick=()=>evShow(bigEvSel===i?-1:i)});evShow(-1);
   const hb=gH.append("rect").attr("x",-4000).attr("y",0).attr("width",W+8000).attr("height",28).attr("fill","#0b1220ee");
   for(let d=0;d<=MAXD;d++)gH.append("text").attr("class","bh").attr("x",cx[d]-5).attr("y",18).text(relName(d));
   const zoom=d3.zoom().scaleExtent([.15,2.5]).on("zoom",e=>{const T=e.transform;root.attr("transform",T);gH.attr("transform",`translate(${T.x},0) scale(${T.k})`)});
@@ -1389,7 +1445,7 @@ $("statBox").onclick=e=>{if(e.target===$("statBox"))$("statBox").hidden=true};
 
 document.querySelectorAll("#viewSw button").forEach(b=>{b.onclick=()=>{$("treeBox").dataset.v=b.dataset.v;document.querySelectorAll("#viewSw button").forEach(x=>x.setAttribute("aria-pressed",x===b))}});
 $("treeBig").onclick=openBig;$("bigClose").onclick=closeBig;$("bigFit").onclick=()=>big&&big.fit();$("bigIn").onclick=()=>big&&big.by(1.3);$("bigOut").onclick=()=>big&&big.by(1/1.3);
-$("bigLegend").innerHTML=ORDER.filter(l=>l!=="M").map(l=>`<span><i style="background:${LINES[l].c}"></i>${LINES[l].n}</span>`).join("")+`<span>gestrichelt: unsicher oder Ort angenommen, Grund beim Antippen</span>`;
+$("bigLegend").innerHTML=ORDER.filter(l=>l!=="M").map(l=>`<span><i style="background:${LINES[l].c}"></i>${LINES[l].n}</span>`).join("")+`<span><i style="background:#f5ff5a;border-radius:2px"></i>erlebte Kriege: Balken = Lebenszeit, gelb = Kriegsjahre; Krieg anwählen: gelbe Fläche verbindet alle Betroffenen, helle Felder = sicher erlebt</span><span>gestrichelt: unsicher oder Ort angenommen, Grund beim Antippen</span>`;
 $("namesBtn").onclick=()=>$("list").classList.toggle("open");
 addEventListener("keydown",e=>{if(e.key==="Tab"){const d=["bigBox","statBox","nameBox"].map($).find(x=>!x.hidden)||($("intro").style.display!=="none"?$("intro"):null);
   if(d){const f=[...d.querySelectorAll('button,a[href],select,input,[tabindex="0"]')].filter(x=>x.getClientRects().length);if(f.length){const i=f.indexOf(document.activeElement);
